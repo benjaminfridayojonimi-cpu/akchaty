@@ -1,9 +1,13 @@
 /* AK Chaty: lets the app open with no internet.
-   The page and its helper script open from this phone first and refresh quietly in the background. */
-var PAGES = "akchaty-pages-v1", LIBS = "akchaty-libs-v1", IMGS = "akchaty-imgs-v1";
+   The app page always loads the newest version first. The saved copy is used only when there is no internet or the network is slow. */
+var PAGES = "akchaty-pages-v2", LIBS = "akchaty-libs-v1", IMGS = "akchaty-imgs-v1";
 
 self.addEventListener("install", function () { self.skipWaiting(); });
-self.addEventListener("activate", function (e) { e.waitUntil(self.clients.claim()); });
+self.addEventListener("activate", function (e) {
+  e.waitUntil(caches.keys().then(function (names) {
+    return Promise.all(names.filter(function (n) { return n.indexOf("akchaty-pages-") === 0 && n !== PAGES; }).map(function (n) { return caches.delete(n); }));
+  }).then(function () { return self.clients.claim(); }));
+});
 
 function tell(msg) { self.clients.matchAll().then(function (list) { list.forEach(function (c) { c.postMessage(msg); }); }); }
 
@@ -18,20 +22,22 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET") return;
   var url = new URL(req.url);
 
-  /* the app itself: open from the phone, refresh in the background */
+  /* the app itself: newest version first, saved copy only if offline or slow */
   if (url.origin === self.location.origin) {
     e.respondWith(caches.open(PAGES).then(function (c) {
-      return c.match(req).then(function (hit) {
-        var net = fetch(req).then(function (res) {
-          if (res && res.ok) {
-            var old = hit && (hit.headers.get("etag") || hit.headers.get("content-length"));
-            var now = res.headers.get("etag") || res.headers.get("content-length");
-            c.put(req, res.clone());
-            if (hit && old !== now) tell("update-ready");
-          }
-          return res;
-        }).catch(function () { return hit; });
-        return hit || net;
+      return new Promise(function (resolve) {
+        var done = false;
+        var timer = setTimeout(function () {
+          c.match(req).then(function (hit) { if (hit && !done) { done = true; resolve(hit); } });
+        }, 4000);
+        fetch(req, { cache: "no-cache" }).then(function (res) {
+          clearTimeout(timer);
+          if (res && res.ok) c.put(req, res.clone());
+          if (!done) { done = true; resolve(res); }
+        }).catch(function () {
+          clearTimeout(timer);
+          c.match(req).then(function (hit) { if (!done) { done = true; resolve(hit || Response.error()); } });
+        });
       });
     }));
     return;
