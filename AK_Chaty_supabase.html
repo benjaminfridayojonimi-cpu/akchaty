@@ -875,6 +875,86 @@ html body #app .bub.mo.pho>small{position:absolute;right:10px;bottom:10px;margin
 .aplayer small{flex:none;min-width:34px;text-align:right;font-size:12px;opacity:.85}
 #netbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:90;max-width:92%;padding:7px 14px;border-radius:18px;background:#3b3b3b;color:#fff;font-size:13px;text-align:center}
 #netbar[hidden]{display:none}
+
+.tick.pend{font-size:12px!important;font-weight:400!important;opacity:.85!important;margin-left:4px}
+
+html body #app #msgs .bub.mo.mo,html body #app #srMsgs .bub.mo.mo,html body #app .bub.mo.mo{background:none!important;background-color:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;padding:0!important}
+html body #app #msgs .bub.mo.mo img,html body #app #msgs .bub.mo.mo video,html body #app .bub.mo.mo img,html body #app .bub.mo.mo video{border:0!important;outline:0!important;box-shadow:none!important}
+.bub.hasup{position:relative}
+.mw{position:relative;display:block;width:fit-content}
+.mw img,.mw video{display:block;width:min(200px,100%);max-height:260px;object-fit:cover;border-radius:12px}
+.mw video{height:200px;background:#1f2a30}
+.dlbtn,.upring{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;padding:0}
+.dlbtn.busy::after,.upring::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid transparent;border-top-color:#2ee58a;animation:akspin 1s linear infinite}
+@keyframes akspin{to{transform:rotate(360deg)}}
+.aplayer.up button,.aplayer button.busy{position:relative;pointer-events:none}
+.aplayer.up button::after,.aplayer button.busy::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid transparent;border-top-color:#fff;animation:akspin 1s linear infinite}
+html body #cf{align-items:flex-end!important}
+html body #cf .field{align-items:flex-end!important}
+html body #cf #text{max-height:140px!important;overflow-y:auto;line-height:1.35}
+html body .dlv,html body .dlv .dlist{background-color:#0b141a!important;background-image:var(--doodle-slate)!important;background-size:150px!important;background-repeat:repeat!important}
+html body .dlv header{background:#050505!important}
+
+.pendclk{display:inline-block;margin-left:4px;vertical-align:-2px;opacity:.85}
+.uprt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 18px;border-radius:26px;border:0;background:rgba(0,0,0,.62);color:#fff;font-size:15px;white-space:nowrap}
+.aplayer.up button,.aplayer.up button::after{pointer-events:auto}
+.aplayer button.ring{position:relative;pointer-events:auto!important}
+.aplayer button.ring::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid transparent;border-top-color:#2ee58a;animation:akspin 1s linear infinite;pointer-events:none}
+.aplayer .pdots{flex:1;height:0;border-top:3px dotted rgba(255,255,255,.55);margin:0 4px}
+.aplayer.pendv button{pointer-events:auto!important}
+
+/* ===== AK chaty tweaks: AI button, smaller clock, voice note layout, small photo stamp ===== */
+.aifab{position:absolute;right:24px;bottom:calc(152px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0;z-index:3;border:2.5px solid transparent;background:linear-gradient(#0b1510,#0b1510) padding-box,conic-gradient(#2ee58a,#1e7f55,#53bdeb,#2ee58a) border-box;box-shadow:0 3px 12px rgba(0,0,0,.55)}
+.aifab svg{width:21px;height:21px}
+#fab.go+.aifab{bottom:calc(90px + env(safe-area-inset-bottom))}
+.aifab[hidden]{display:none!important}
+html body #app .pendclk{display:inline-flex;align-items:center;margin-left:3px!important;vertical-align:-1px;opacity:.9!important;color:#d6e6dc!important}
+html body #app .pendclk svg{width:10px!important;height:10px!important}
+html body #app #t-chats .meta .tline .pendclk{color:#fff!important}
+html body #app #t-chats .meta .tline .pendclk svg{width:11px!important;height:11px!important}
+html body #app #msgs .bub.mo.pho>small{right:5px!important;bottom:5px!important;padding:1px 5px!important;font-size:9px!important;line-height:1.35!important;border-radius:8px!important;display:flex!important;align-items:center;gap:0}
+html body #app #msgs .bub.mo.pho>small .tick{font-size:10px!important;margin-left:2px!important;letter-spacing:-2px!important}
+html body #app #msgs .bub.mo.pho>small .tick::before{font-size:10px!important}
+html body #app #msgs .bub.mo.pho>small .pendclk{color:#fff!important}
+html body #app #msgs .bub.mo.pho>small .pendclk svg{width:8px!important;height:8px!important}
+html body #app #msgs .aplayer.vn{width:min(300px,80vw);gap:8px;padding:6px 10px;border-radius:18px}
+html body #app #msgs .mrow.me .aplayer.vn{background:#1b6a47}
+html body #app #msgs .mrow:not(.me) .aplayer.vn{background:#1d2a24}
+html body #app #msgs .aplayer.vn>button{width:34px;height:34px;background:transparent!important;color:#e9edef;font-size:21px}
+html body #app #msgs .aplayer.vn .acol{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+html body #app #msgs .aplayer.vn .acol input[type=range]{width:100%;height:3px;accent-color:#53bdeb}
+html body #app #msgs .aplayer.vn .ameta{display:flex;align-items:center;justify-content:space-between;gap:6px;line-height:1}
+html body #app #msgs .aplayer.vn .ameta small{float:none!important;margin:0!important;min-width:0!important;font-size:10px!important;text-align:left;opacity:.9;display:flex;align-items:center;color:#d3e3da!important;background:none!important;padding:0!important}
+html body #app #msgs .aplayer.vn .ameta small:last-child{margin-left:auto!important}
+html body #app #msgs .aplayer.vn .ameta .tick{font-size:12px!important;margin-left:3px!important}
+html body #app #msgs .aplayer.vn .ameta .tick::before{font-size:12px!important}
+html body #app #msgs .aplayer.vn .avw{position:relative;flex:none;width:40px;height:40px}
+html body #app #msgs .aplayer.vn .avw .av{width:40px!important;height:40px!important;border-radius:50%;overflow:hidden;font-size:16px;margin:0!important}
+html body #app #msgs .aplayer.vn .avw .av img{width:100%;height:100%;object-fit:cover}
+html body #app #msgs .aplayer.vn .avw .av::after{display:none!important}
+html body #app #msgs .aplayer.vn .avw .mic{position:absolute;right:-3px;bottom:-2px;width:16px;height:16px;border-radius:50%;background:#0b141a;color:#53bdeb;display:flex;align-items:center;justify-content:center}
+html body #app #msgs .mrow.me .aplayer.vn .avw .mic{color:#2ee58a}
+html body #app #msgs .aplayer.vn .avw .mic svg{width:10px;height:10px}
+</style>
+<style id="akFix">
+/* ===== one mark size everywhere: same as the mark under a picture ===== */
+:root{--tk:10px}
+html:not(#_a):not(#_b):not(#_c) body .tick,
+html:not(#_a):not(#_b):not(#_c) body .tick::before{font-size:var(--tk)!important;line-height:1!important;letter-spacing:-2px!important;font-weight:700!important}
+html:not(#_a):not(#_b):not(#_c) body .tick{margin-left:2px!important}
+html:not(#_a):not(#_b):not(#_c) body .pendclk svg{width:8px!important;height:8px!important}
+/* received photo / video: unclear until downloaded */
+.mw{overflow:hidden;border-radius:12px}
+.mw .dlpend{filter:blur(18px) brightness(.85);transform:scale(1.12);pointer-events:none}
+.mw video.dlpend{background:#1f2a30}
+.dlbtn.busy{font-size:0!important}
+.dlbtn.busy::after{inset:8px;border-width:3px;border-top-color:#2ee58a;border-right-color:rgba(255,255,255,.25);border-bottom-color:rgba(255,255,255,.25);border-left-color:rgba(255,255,255,.25)}
+/* login button: loading ring like the picture upload */
+#auth .round.go{position:relative}
+#auth .round.go.loading,#auth .round.go.loading:disabled{opacity:1}
+#auth .round.go.loading svg{opacity:.25}
+#auth .round.go.loading::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid transparent;border-top-color:#2ee58a;animation:akspin 1s linear infinite;pointer-events:none}
+@keyframes akspin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -1071,6 +1151,7 @@ html body #app .bub.mo.pho>small{position:absolute;right:10px;bottom:10px;margin
   </div>
   <input id="storyFile" type="file" accept="image/*,video/*" hidden>
   <button type="button" class="fab" id="fab" aria-label="Add new friends"><svg><use href="#i-plus"/></svg></button>
+  <button type="button" class="aifab" id="aiFab" aria-label="AKchaty AI"><svg viewBox="0 0 24 24" fill="#fff"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></svg></button>
   <nav role="tablist">
     <button role="tab" data-tab="chats"><span><svg><use href="#i-chat"/></svg></span>Chats<i class="badge" id="unread" hidden></i></button>
         <button role="tab" data-tab="feed"><span><svg><use href="#i-feed"/></svg></span>Feed</button>
@@ -1092,7 +1173,7 @@ html body #app .bub.mo.pho>small{position:absolute;right:10px;bottom:10px;margin
   <form class="composer" id="cf"><div class="field" id="cfield"><button type="button" class="ib" id="emoBtn" aria-label="Emoji"><svg><use href="#i-smile"/></svg></button><textarea id="text" rows="1" maxlength="4000" placeholder="Message" aria-label="Message"></textarea><button type="button" class="ib x" id="clipBtn" aria-label="Attach a photo or video"><svg><use href="#i-clip"/></svg></button><button type="button" class="ib x" id="composerCam" aria-label="Camera"><svg><use href="#i-camera"/></svg></button></div><button class="round" id="sendBtn" aria-label="Record voice message"><svg><use href="#i-mic"/></svg></button></form>
   <div class="gnote" id="gRoomNote" hidden>🔒 Only admins can send messages in this group.</div>
   <div id="rec" hidden><button type="button" class="ib" id="recNo" aria-label="Cancel recording" style="color:var(--err);display:flex"><svg><use href="#i-trash"/></svg></button><i class="dot"></i><b id="recT">0:00</b><span style="color:var(--mut)">Recording…</span><button type="button" class="round" id="recGo" aria-label="Send voice message"><svg><use href="#i-send"/></svg></button></div>
-  <input id="pickImg" type="file" accept="image/*,video/*" hidden><input id="pickVid" type="file" accept="video/*" capture="user" hidden><input id="pickAud" type="file" accept="audio/*" capture hidden><input id="pickCam" type="file" accept="image/*" capture="environment" hidden><input id="pickDoc" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.rtf,.zip" hidden><input id="pickAudF" type="file" accept="audio/*" hidden><div id="attach" hidden></div>
+  <input id="pickImg" type="file" accept="image/*,video/*" multiple hidden><input id="pickVid" type="file" accept="video/*" capture="user" hidden><input id="pickAud" type="file" accept="audio/*" capture hidden><input id="pickCam" type="file" accept="image/*" capture="environment" hidden><input id="pickDoc" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.rtf,.zip" hidden><input id="pickAudF" type="file" accept="audio/*" hidden><div id="attach" hidden></div>
 </div>
 <div class="page sheet" id="s-fwd" hidden><header><button data-close aria-label="Back"><svg><use href="#i-back"/></svg></button><h2>Forward to</h2></header><div class="scroll"><div id="fwdList"></div><button class="btn" id="fwdGo" style="margin-top:14px">Forward</button></div></div>
 <div class="page sheet" id="s-info" hidden><header><button data-close aria-label="Back"><svg><use href="#i-back"/></svg></button><h2>Message info</h2></header><div class="scroll"><div id="infoBody"></div></div></div>
@@ -1346,7 +1427,7 @@ var SUPABASE_KEY = "sb_publishable_fn5uAj857aZ4A5upFJP1kg_SDBNTyT-";
   function say(form, text, ok) { var m = form.querySelector(".msg"); m.textContent = text || ""; m.className = "msg" + (ok ? " ok" : ""); }
   function busy(form, on) { form.querySelector(".btn").disabled = on; }
   var NETMSG = "You’re offline. This will work when your data is back.", lastNetToast = 0;
-  function netShow(m) { var n = $("netbar"); if (!n) return; n.textContent = m || "No connection. You can read your saved chats and posts."; n.hidden = false; }
+  function netShow() { var n = $("netbar"); if (n) n.hidden = true; }
   function isNetErr(e) { var t = String((e && e.message) || e || ""); return navigator.onLine === false || /fetch|network|offline|reach the server|timed out/i.test(t); }
   function nice(e) {
     var t = String((e && e.message) || "");
@@ -1355,15 +1436,16 @@ var SUPABASE_KEY = "sb_publishable_fn5uAj857aZ4A5upFJP1kg_SDBNTyT-";
     return t || "Something went wrong. Please try again.";
   }
   var toastT;
-  function toast(t) { $("toast").textContent = t; $("toast").hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { $("toast").hidden = true; }, 3500); }
+  function toast() {}
+  function warn(t) { if (t === NETMSG) return; $("toast").textContent = t; $("toast").hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { $("toast").hidden = true; }, 3500); }
   function must(r) { if (r.error) throw r.error; if (!OFFLINE && navigator.onLine !== false) { var nb = $("netbar"); if (nb && !nb.hidden) nb.hidden = true; } return r.data; }
-  function oops(e) { if (isNetErr(e)) { netShow(); if (navigator.onLine !== false && Date.now() - lastNetToast > 30000) { lastNetToast = Date.now(); toast(NETMSG); } return; } toast(nice(e)); }
-  function oopsW(e) { toast(nice(e)); }
+  function oops(e) { if (isNetErr(e)) { netShow(); if (navigator.onLine !== false && Date.now() - lastNetToast > 30000) { lastNetToast = Date.now(); toast(NETMSG); } return; } warn(nice(e)); }
+  function oopsW(e) { warn(nice(e)); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function isKnown(p) { return !!p && ((me && p.id === me.id) || !!contacts[p.id]); }
   var cnC = { k: "", v: {} }, foundMail = {};
   function cnAll() { var k = "ak_cn_" + (me ? me.id : ""); if (cnC.k !== k) { try { cnC.v = JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { cnC.v = {}; } cnC.k = k; } return cnC.v; }
-  function cnSave() { try { localStorage.setItem(cnC.k, JSON.stringify(cnC.v)); } catch (e) { toast("Storage is full."); } }
+  function cnSave() { try { localStorage.setItem(cnC.k, JSON.stringify(cnC.v)); } catch (e) { warn("Storage is full."); } }
   function cnMail(id) { var c = cnAll()[id]; return (c && c.email) || foundMail[id] || ""; }
   function nm(p) {
     if (!p) return "Unknown"; var n = String(p.full_name || "").trim();
@@ -1433,8 +1515,8 @@ var SUPABASE_KEY = "sb_publishable_fn5uAj857aZ4A5upFJP1kg_SDBNTyT-";
       if (!sb) { if (id === "pf2" && $("pw").value) return enterOffline(); return say(f, SUPABASE_URL ? "Can't reach the server. Check your internet and refresh." : "The app is not connected to a backend yet."); }
       var job; try { job = fn(f); } catch (err) { return say(f, nice(err)); }
       if (!job) return;
-      if (b) b.disabled = true;
-      job.catch(function (err) { if (id === "pf2" && !(err && err.wrongPw) && !PREVIEW) return enterOffline(); say(f, nice(err)); }).then(function () { if (b) b.disabled = false; });
+      if (b) { b.disabled = true; b.classList.add("loading"); }
+      job.catch(function (err) { if (id === "pf2" && !(err && err.wrongPw) && !PREVIEW) return enterOffline(); say(f, nice(err)); }).then(function () { if (b) { b.disabled = false; b.classList.remove("loading"); } });
     });
   }
   function newCode() { startWait(); flow.code = PREVIEW ? String(Math.floor(100000 + Math.random() * 900000)) : ""; }
@@ -1615,6 +1697,7 @@ var SUPABASE_KEY = "sb_publishable_fn5uAj857aZ4A5upFJP1kg_SDBNTyT-";
     mail = (cached && cached.mail) || (flow && flow.email) || ""; phone = ""; people[me.id] = me;
     var snap0 = null; try { snap0 = JSON.parse(localStorage.getItem("ak_cc_" + me.id)); } catch (e) {}
     if (snap0 && snap0.chats) { Object.assign(people, snap0.ppl || {}); Object.assign(contacts, snap0.con || {}); if (snap0.groups && snap0.groups.length) gCache = snap0.groups.concat(gCache.filter(function (c) { return !c.srv; })); chats = snap0.chats.filter(function (c) { return !hideChat(c); }); }
+    if (!sCache.length) sCache = socLoad();
     history.replaceState(null, "", location.pathname + location.search);
     show("main"); loadLook(); fillProfile(); openTab("chats"); drawChats(); netShow("Offline mode. You can read your saved chats and posts. Sending works when your data is back.");
     return Promise.resolve();
@@ -1629,7 +1712,7 @@ var SUPABASE_KEY = "sb_publishable_fn5uAj857aZ4A5upFJP1kg_SDBNTyT-";
       var bootDone = function () { if (boot) { boot = false; drawChats(); show("main"); } };
       setTimeout(bootDone, 12000);
       if (!boot) show("main"); loadLook(); fillProfile(); openTab("chats");
-      if (!PREVIEW && !OFFLINE && sb.channel) typeIn = sb.channel("typing-" + me.id).on("broadcast", { event: "typing" }, function (m) { if (m && m.payload && m.payload.from) onTyping(m.payload.from); }).subscribe();
+      if (!PREVIEW && !OFFLINE && sb.channel) typeIn = sb.channel("typing-" + me.id).on("broadcast", { event: "typing" }, function (m) { if (m && m.payload && m.payload.from) onTyping(m.payload.from, m.payload.rec); }).subscribe();
       channel = sb.channel("inbox-" + me.id)
         .on("postgres_changes", { event: "*", schema: "public", table: "messages" }, onChange)
         .subscribe(function (s) { if (s === "SUBSCRIBED") refresh(); });
@@ -1648,6 +1731,7 @@ var SUPABASE_KEY = "sb_publishable_fn5uAj857aZ4A5upFJP1kg_SDBNTyT-";
   }
   function hideOn() { try { return !!me && localStorage.getItem("ak_hideon_" + me.id) === "1"; } catch (e) { return false; } }
   function refresh() {
+    flushOutbox();
     if (tab === "feed" && me && !PREVIEW && !OFFLINE && Date.now() - feedAt > 8000) { feedAt = Date.now(); drawFeed(); }
     if (!gBusy && !PREVIEW && !OFFLINE) lastGP = pollGroups().then(function () { if (peer && peer.isGroup) loadRoom().catch(oops); }).catch(function () {}); if (!PREVIEW && !OFFLINE && Date.now() - sFullAt > 20000) loadSocieties().then(function () { if (tab === "society") drawSociety(); }).catch(function () {});
     if (!me) return Promise.resolve();
@@ -1772,8 +1856,14 @@ var SUPABASE_KEY = "sb_publishable_fn5uAj857aZ4A5upFJP1kg_SDBNTyT-";
     var y = Math.max(1, Math.floor(days / 365)); return y + (y === 1 ? " year ago" : " years ago");
   }
   function loadOnline() {
+    loadHideFrom();
+    return Promise.resolve(loadOnline0()).then(function () {
+      /* anyone who chose to hide their own status is hidden from me; mine hidden does not hide theirs */
+      Object.keys(people).forEach(function (i) { if (i !== me.id && people[i] && people[i].show_online === false) { delete online[i]; delete awayOn[i]; delete lastSeenOf[i]; delete offlineOn[i]; } });
+    });
+  }
+  function loadOnline0() {
     online = {}; awayOn = {}; lastSeenOf = {}; offlineOn = {};
-    if (hideOn()) return;
     var ids = Object.keys(people).filter(function (i) { return i !== me.id; });
     if (!ids.length) return;
     /* Frontend-only preview: demonstrate presence indicators without a server. */
@@ -1785,7 +1875,7 @@ var SUPABASE_KEY = "sb_publishable_fn5uAj857aZ4A5upFJP1kg_SDBNTyT-";
       });
       return Promise.resolve();
     }
-    return sb.rpc("seen_of", { ids: ids }).then(function (r) { (must(r) || []).forEach(function (x) { if (x.state === "online" || x.state === "away") online[x.id] = 1; if (x.state === "away") awayOn[x.id] = 1; if (x.state === "offline") offlineOn[x.id] = 1; if (x.state === "offline" && x.last_seen) lastSeenOf[x.id] = x.last_seen; }); });
+    return sb.rpc("seen_of_v2", { ids: ids }).then(function (r0) { return r0 && r0.error ? sb.rpc("seen_of", { ids: ids }) : r0; }).then(function (r) { (must(r) || []).forEach(function (x) { if (x.state === "online" || x.state === "away") online[x.id] = 1; if (x.state === "away") awayOn[x.id] = 1; if (x.state === "offline") offlineOn[x.id] = 1; if (x.state === "offline" && x.last_seen) lastSeenOf[x.id] = x.last_seen; }); });
   }
 
   function avatar(p, plain) {
@@ -1832,7 +1922,7 @@ var SUPABASE_KEY = "sb_publishable_fn5uAj857aZ4A5upFJP1kg_SDBNTyT-";
         fb.onclick = function () {
           fb.disabled = true;
           sb.rpc("toggle_follow", { p_uid: uid }).then(must).then(function (v) { on = !!v; fb.textContent = on ? "Following ✓" : "Follow"; loadFollowing(); toast(on ? "You are following " + nm(a) + "." : "Unfollowed."); })
-            .catch(function (e) { toast(nice(e)); }).then(function () { fb.disabled = false; });
+            .catch(function (e) { warn(nice(e)); }).then(function () { fb.disabled = false; });
         };
         fr.append(fb, btn("small gray", "👤 View profile", function () { stop(); channelPage(uid, a); }));
         box.appendChild(fr);
@@ -1877,13 +1967,13 @@ var SUPABASE_KEY = "sb_publishable_fn5uAj857aZ4A5upFJP1kg_SDBNTyT-";
     if (boot) return;
     if (me && !OFFLINE && !PREVIEW) { try { var pp = {}; chats.forEach(function (c) { if (people[c.peer]) pp[c.peer] = people[c.peer]; }); var gl = gCache.filter(function (g) { return g.srv; }).map(function (g) { return Object.assign({}, g, { msgs: (g.msgs || []).slice(-30) }); }); var sg = JSON.stringify({ chats: chats, ppl: pp, groups: gl, con: contacts }); if (sg !== snapSig && sg.length < 900000) { snapSig = sg; localStorage.setItem("ak_cc_" + me.id, sg); } } catch (e) {} }
     var box = $("t-chats"), total = 0, items = []; box.textContent = ""; gMigrate();
-    chats.forEach(function (c) {
+    pendMerge(chats).forEach(function (c) {
       var p = people[c.peer]; if (!p) return;
-      var w = row(p, isTyping(c.peer) ? "typing..." : (c.deleted ? "Message deleted" : (c.mine ? "You: " : "") + pv(c.body))), m = el("div", "meta");
+      var w = row(p, isTyping(c.peer) ? (typeRec[c.peer] ? "recording audio..." : "typing...") : (c.deleted ? "Message deleted" : (c.mine ? "You: " : "") + pv(c.body))), m = el("div", "meta");
       if (isTyping(c.peer)) w.querySelector("small").classList.add("typg");
       var ln = el("div", "tline");
       ln.appendChild(el("span", null, day(c.created_at) === "Today" ? clock(c.created_at) : day(c.created_at)));
-      if (c.mine && !c.deleted && !isTyping(c.peer)) ln.appendChild(tickEl(c.read_at, c.delivered_at));
+      if (c.mine && !c.deleted && !isTyping(c.peer)) ln.appendChild(c.pending ? pendClockEl() : tickEl(c.read_at, c.delivered_at));
       m.appendChild(ln);
       if (+c.unread) { total += +c.unread; m.appendChild(el("i", "badge", c.unread)); }
       m.style.cursor = "pointer"; m.onclick = function () { openRoom(p); };
@@ -1962,7 +2052,7 @@ var SUPABASE_KEY = "sb_publishable_fn5uAj857aZ4A5upFJP1kg_SDBNTyT-";
     ["chats", "contacts", "feed", "society", "profile"].forEach(function (n) { $("t-" + n).hidden = n !== t; });
     [].forEach.call(document.querySelectorAll("nav button"), function (b) { b.setAttribute("aria-selected", b.dataset.tab === t || (t === "contacts" && b.dataset.tab === "chats")); });
     $("title").textContent = t === "contacts" ? "Add new friends" : t.charAt(0).toUpperCase() + t.slice(1);
-    $("hBack").hidden = t !== "contacts"; tabHistory(t); $("fab").hidden = t !== "chats"; if (t === "society") drawSociety();
+    $("hBack").hidden = t !== "contacts"; tabHistory(t); $("fab").hidden = t !== "chats"; $("aiFab").hidden = t !== "chats"; if (t === "society") drawSociety();
     $("findBtn").hidden = t !== "feed"; $("mark").hidden = t === "profile" || t === "contacts"; $("meBtn").hidden = t !== "profile";
     if (t === "chats") { $("mark").hidden = true; $("title").innerHTML = "<b><span class=\"ak\">AK</span><span class=\"ch\">chaty</span></b>"; } $("camBtn").hidden = t !== "chats"; $("dotBtn").hidden = t !== "chats"; $("hpill").hidden = t !== "chats"; $("socCreate").hidden = t !== "society";
     if (t === "chats") drawChats();
@@ -2003,7 +2093,7 @@ var SUPABASE_KEY = "sb_publishable_fn5uAj857aZ4A5upFJP1kg_SDBNTyT-";
   }
   function openRoom(p) { leaveGroupTyping();
     peer = p; msgs = []; drawnSig = ""; $("down").hidden = true; cancel(); $("text").value = ""; $("msgs").textContent = ""; $("room").hidden = false; pushLayer(); $("peerMenu").hidden = true; $("emo").hidden = true; syncBtn(); drawPeer();
-    var cached = !p.isGroup && rcGet(p.id); if (cached) { msgs = cached.filter(visMsg); drawRoom(); $("msgs").scrollTop = $("msgs").scrollHeight; }
+    var cached = !p.isGroup && rcGet(p.id); if (cached) { msgs = cached.filter(visMsg).concat(pendingFor(p.id)); drawRoom(); $("msgs").scrollTop = $("msgs").scrollHeight; }
     loadOnline() ; loadRoom(true).catch(oops);
   }
   function drawPeer() {
@@ -2026,7 +2116,7 @@ var SUPABASE_KEY = "sb_publishable_fn5uAj857aZ4A5upFJP1kg_SDBNTyT-";
       if (quick && d.length >= 40) setTimeout(function () { if (peer && peer.id === id) loadRoom().catch(function () {}); }, 400);
       var box = $("msgs"), bottom = first || box.scrollHeight - box.scrollTop - box.clientHeight < 90;
       var fresh = d.length && (!msgs.length || d[d.length - 1].id !== msgs[msgs.length - 1].id);
-      msgs = d; drawRoom(); drawPeer();
+      msgs = d.concat(pendingFor(id)); drawRoom(); drawPeer();
       if (bottom || (fresh && d[d.length - 1].sender === me.id)) box.scrollTop = box.scrollHeight;
       if (!document.hidden && d.some(function (m) { return m.recipient === me.id && !m.read_at; })) return sb.rpc("mark_read", { peer: id }).then(must).then(loadChats).then(drawChats);
     });
@@ -2039,8 +2129,8 @@ var SUPABASE_KEY = "sb_publishable_fn5uAj857aZ4A5upFJP1kg_SDBNTyT-";
     b.disabled = true; var id = editId, to = peer.id;
     var row = { recipient: to, body: body }; if (replyTo) row.reply_to = replyTo;
     (id ? msgUpd({ body: body }, id) : msgIns(row))
-      .then(function (r) { must(r); $("text").value = ""; editId = null; stopReply(); $("editing").hidden = true; $("emo").hidden = true; syncBtn(); if (peer) return loadRoom(!id); })
-      .then(loadChats).then(drawChats).catch(oopsW).then(function () { b.disabled = false; $("text").focus(); });
+      .then(function (r) { must(r); $("text").value = ""; editId = null; stopReply(); $("editing").hidden = true; $("emo").hidden = true; syncBtn(); if (r && r.queued) { showPending(to); return "q"; } if (peer) return loadRoom(!id); })
+      .then(function (x) { if (x === "q") return; return loadChats().then(drawChats); }).catch(oopsW).then(function () { b.disabled = false; $("text").focus(); });
   });
   $("text").addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && matchMedia("(pointer:fine)").matches) { e.preventDefault(); $("cf").requestSubmit(); } });
 
@@ -2070,7 +2160,7 @@ var SUPABASE_KEY = "sb_publishable_fn5uAj857aZ4A5upFJP1kg_SDBNTyT-";
   }
   /* EDIT THIS: the bank account customers send deposits to */
   var DEPOSIT = { bank: "", number: "", name: "" };
-  function copyText(t, what) { if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { toast(what + " copied."); }, function () { toast("Could not copy."); }); else toast("Copy is not supported here."); }
+  function copyText(t, what) { if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { toast(what + " copied."); }, function () { warn("Could not copy."); }); else toast("Copy is not supported here."); }
   function fillDep() {
     var box = $("depRows"); box.textContent = "";
     var ref = "AK-" + String(me.username || "USER").toUpperCase();
@@ -2192,6 +2282,7 @@ var SUPABASE_KEY = "sb_publishable_fn5uAj857aZ4A5upFJP1kg_SDBNTyT-";
     if (!validUser(user)) return say(f, USER_RULE);
     say(f, "Saving...", true);
     var account = { data: { phone: ph } }; if (PREVIEW) account.email = em;
+    try { localStorage.setItem("ak_hideon_" + me.id, $("pOnline").checked ? "0" : "1"); onlineLabel(); } catch (e) {}
     return saveMe({ full_name: name, username: user, bio: $("pBio").value.trim(), show_online: $("pOnline").checked })
       .then(function () { return sb.auth.updateUser(account); }).then(function (r) { must(r); phone = ph; if (PREVIEW) mail = em; return sb.rpc("heartbeat"); })
       .then(function () { fillProfile(); say(f, "Changes saved.", true); })
@@ -2205,13 +2296,13 @@ var SUPABASE_KEY = "sb_publishable_fn5uAj857aZ4A5upFJP1kg_SDBNTyT-";
   $("pic").addEventListener("change", function () {
     var file = this.files[0]; this.value = ""; if (!file) return;
     var img = new Image(), url = URL.createObjectURL(file);
-    img.onerror = function () { toast("That file is not a picture."); };
+    img.onerror = function () { warn("That file is not a picture."); };
     img.onload = function () {
       var c = document.createElement("canvas"), s = Math.min(img.width, img.height); c.width = c.height = 320;
       c.getContext("2d").drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 320, 320); URL.revokeObjectURL(url);
       c.toBlob(function (blob) {
         var path = me.id + "/avatar.jpg", bucket = sb.storage.from("avatars");
-        toast("Uploading picture...");
+        
         bucket.upload(path, blob, { upsert: true, contentType: "image/jpeg" }).then(function (r) {
           must(r); return saveMe({ avatar_url: bucket.getPublicUrl(path).data.publicUrl + (PREVIEW ? "" : "?v=" + Date.now()) });
         }).then(function () { fillProfile(); toast("Picture updated."); }).catch(oops);
@@ -2302,12 +2393,12 @@ var SUPABASE_KEY = "sb_publishable_fn5uAj857aZ4A5upFJP1kg_SDBNTyT-";
     if (PREVIEW || !sb) return localSave(p);
     if (typeof p.id !== "number" && !p.srv) return localSave(p);
     if (OFFLINE) { toast(NETMSG); return Promise.resolve(false); }
-    return liveSave(p).catch(function (e) { toast(nice(e)); return false; });
+    return liveSave(p).catch(function (e) { warn(nice(e)); return false; });
   };
   posts.remove = function (id) {
     if (PREVIEW || !sb || typeof id !== "number" || id > 1e11) return localRemove(id);
     if (OFFLINE) { toast(NETMSG); return Promise.resolve(); }
-    return sb.rpc("delete_post", { p_id: id }).then(must).catch(function (e) { toast(nice(e)); });
+    return sb.rpc("delete_post", { p_id: id }).then(must).catch(function (e) { warn(nice(e)); });
   };
   var kind = "all", urls = new WeakMap(), feedN = 0, ptab = "posts", hidden = {}, draft = null, meta = blankMeta();
   function metaId() { return !me || me.id === "me" ? "meta" : "meta:" + me.id; }
@@ -2446,7 +2537,7 @@ function closePM() { var o = document.querySelector(".pmv"); if (o) o.remove(); 
         var t = (text || "Check this post on AK Chaty").slice(0, 200), data = { title: "AK Chaty", text: a.full_name + ": " + t };
         closePM();
         if (navigator.share) navigator.share(data).catch(function () {});
-        else if (navigator.clipboard) navigator.clipboard.writeText(data.text).then(function () { toast("Copied to share."); }, function () { toast("Could not copy."); });
+        else if (navigator.clipboard) navigator.clipboard.writeText(data.text).then(function () { toast("Copied to share."); }, function () { warn("Could not copy."); });
         else toast("Sharing is not supported here.");
       });
       if (extra && extra.photo) item("⬇️", "Save this photo", "Save it to your gallery", function () { closePM(); extra.photo(); });
@@ -2853,7 +2944,7 @@ $("storyFile").addEventListener("change", function () {
   window.addEventListener("online", function () {
     if (OFFLINE) { location.reload(); return; }
     var nb = $("netbar"); if (nb) nb.hidden = true;
-    if (me) { refresh(); loadStories(); loadFollowing(); loadNotifCount(); }
+    if (me) { flushOutbox(); refresh(); loadStories(); loadFollowing(); loadNotifCount(); }
   });
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
     navigator.serviceWorker.register("sw.js").catch(function () {});
@@ -2882,7 +2973,7 @@ $("storyFile").addEventListener("change", function () {
           fb.onclick = function (e) {
             e.stopPropagation(); fb.disabled = true;
             sb.rpc("toggle_follow", { p_uid: r.id }).then(must).then(function (v) { on = !!v; fb.textContent = on ? "Following ✓" : "Follow"; fb.classList.toggle("gray", on); loadFollowing(); loadMyFollow(); })
-              .catch(function (er) { toast(nice(er)); }).then(function () { fb.disabled = false; });
+              .catch(function (er) { warn(nice(er)); }).then(function () { fb.disabled = false; });
           };
           w.appendChild(fb);
         }
@@ -2923,7 +3014,7 @@ $("storyFile").addEventListener("change", function () {
       var path = me.id + "/cover.jpg", bucket = sb.storage.from("avatars");
       bucket.upload(path, f, { upsert: true, contentType: f.type }).then(function (r) {
         must(r); return saveMe({ cover_url: bucket.getPublicUrl(path).data.publicUrl + "?v=" + Date.now() });
-      }).then(function () { drawProfile(); toast("Cover photo saved."); }).catch(function (e) { toast(nice(e)); });
+      }).then(function () { drawProfile(); toast("Cover photo saved."); }).catch(function (e) { warn(nice(e)); });
       return;
     }
     meta.cover = f; saveMeta();
@@ -3110,7 +3201,7 @@ $("storyFile").addEventListener("change", function () {
         fb.onclick = function () {
           fb.disabled = true;
           sb.rpc("toggle_follow", { p_uid: id }).then(must).then(function (on) { on = !!on; if (on !== st.i) st.followers += on ? 1 : -1; st.i = on; paint(); loadFollowing(); toast(on ? "You are following " + (a.full_name || "this person") + "." : "Unfollowed."); })
-            .catch(function (e) { toast(nice(e)); }).then(function () { fb.disabled = false; });
+            .catch(function (e) { warn(nice(e)); }).then(function () { fb.disabled = false; });
         };
       }
       /* privacy: wallet, balance, deposits and dashboard are only ever drawn for the signed-in user */
@@ -3120,15 +3211,16 @@ $("storyFile").addEventListener("change", function () {
   }
 
   /* ---------- chat extras: emoji, voice notes, photos, calls, menu ---------- */
+  function growText() { var t = $("text"); t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 140) + "px"; }
   function syncBtn() {
-    var has = !!$("text").value.trim(), btn = $("sendBtn");
+    growText(); var has = !!$("text").value.trim(), btn = $("sendBtn");
     $("cfield").classList.toggle("typing", has);
     btn.innerHTML = '<svg><use href="#' + (has || editId ? "i-send" : "i-mic") + '"/></svg>';
     btn.setAttribute("aria-label", has || editId ? "Send" : "Record voice message");
   }
   $("text").addEventListener("input", syncBtn);
   /* typing: a short signal sent to the other person's private channel; nothing is stored */
-  var typeIn = null, typeOut = {}, typeUntil = {}, typeLast = {}, typeT = null;
+  var typeIn = null, typeOut = {}, typeUntil = {}, typeLast = {}, typeT = null, typeRec = {}, recSig = null;
   function isTyping(id) { return (typeUntil[id] || 0) > Date.now(); }
   function leaveTyping() { $("tbub").hidden = true; }
   /* typing in group chats: each group has its own channel, connected when the groups load (like private chats); nothing is stored */
@@ -3167,26 +3259,27 @@ $("storyFile").addEventListener("change", function () {
   }
   function refreshTyping() { if (peer && peer.isGroup) return;
     var on = !!(peer && !peer.isGroup && isTyping(peer.id));
-    $("tbub").hidden = !on; $("tlab").hidden = !on; $("tlab").textContent = on ? "typing…" : "";
+    $("tbub").hidden = !on; $("tlab").hidden = !on; $("tlab").textContent = on ? (typeRec[peer.id] ? "recording audio…" : "typing…") : "";
     if (on) { var s = $("msgs"); s.scrollTop = s.scrollHeight; }
   }
   function redrawChatsIfShown() { if (!$("main").hidden && tab === "chats") drawChats(); }
-  function onTyping(id) {
-    typeUntil[id] = Date.now() + 3000; refreshTyping(); redrawChatsIfShown();
+  function onTyping(id, rec) {
+    typeRec[id] = !!rec; typeUntil[id] = Date.now() + 3000; refreshTyping(); redrawChatsIfShown();
     clearTimeout(typeT); typeT = setTimeout(function () { refreshTyping(); redrawChatsIfShown(); }, 3100);
   }
-  function sendTo(peerId) {
+  function sendTo(peerId, rec) {
     var c = typeOut[peerId];
     if (!c || !c.ready) return;
-    try { c.ch.send({ type: "broadcast", event: "typing", payload: { from: me.id } }); } catch (e) {}
+    try { c.ch.send({ type: "broadcast", event: "typing", payload: { from: me.id, rec: !!rec } }); } catch (e) {}
   }
-  function sendTyping(peerId) {
+  function sendTyping(peerId, rec) {
     if (PREVIEW || OFFLINE || !sb || !sb.channel || !me || !peerId) return;
-    var now = Date.now(); if (now - (typeLast[peerId] || 0) < 1500) return; typeLast[peerId] = now;
-    if (typeOut[peerId]) return sendTo(peerId);
-    var c = typeOut[peerId] = { ready: false };
-    c.ch = sb.channel("typing-" + peerId).subscribe(function (st) { if (st === "SUBSCRIBED") { c.ready = true; sendTo(peerId); } });
+    var now = Date.now(); if (!rec && now - (typeLast[peerId] || 0) < 1500) return; typeLast[peerId] = now;
+    if (typeOut[peerId]) return sendTo(peerId, rec);
+    var c = typeOut[peerId] = { ready: false, rec: !!rec };
+    c.ch = sb.channel("typing-" + peerId).subscribe(function (st) { if (st === "SUBSCRIBED") { c.ready = true; sendTo(peerId, c.rec); } });
   }
+  function sendRecSignal(id) { if (id && !isG(id)) sendTyping(id, true); }
   $("text").addEventListener("input", function () { if (peer && !peer.isGroup) sendTyping(peer.id); else if (peer && peer.isGroup) sendGroupTyping(); });
   var GIPHY_KEY = ""; try { GIPHY_KEY = GIPHY_KEY || localStorage.getItem("ak_giphy") || ""; } catch (e) {}
   var EMO_SETS = {
@@ -3270,32 +3363,32 @@ $("storyFile").addEventListener("change", function () {
       var chunks = [], mr = new MediaRecorder(stream), t0 = Date.now(), keepIt = true, tm;
       mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
       mr.onstop = function () {
-        stream.getTracks().forEach(function (t) { t.stop(); }); clearInterval(tm); $("rec").hidden = true; $("cf").hidden = false; rec = null;
+        stream.getTracks().forEach(function (t) { t.stop(); }); clearInterval(tm); clearInterval(recSig); $("rec").hidden = true; $("cf").hidden = false; rec = null;
         var secs = Math.round((Date.now() - t0) / 1000); if (!keepIt || secs < 1) return;
         stopReply(); sendMedia("voice", new Blob(chunks, { type: mr.mimeType || "audio/webm" }), secs, voiceTo, voiceQ);
       };
       tm = setInterval(function () { $("recT").textContent = fmtT(Math.round((Date.now() - t0) / 1000)); }, 250);
       rec = { stop: function (send) { keepIt = send; if (mr.state !== "inactive") mr.stop(); } };
-      $("cf").hidden = true; $("rec").hidden = false; $("recT").textContent = "0:00"; $("emo").hidden = true; mr.start();
+      $("cf").hidden = true; $("rec").hidden = false; $("recT").textContent = "0:00"; $("emo").hidden = true; mr.start(); sendRecSignal(voiceTo); clearInterval(recSig); recSig = setInterval(function () { sendRecSignal(voiceTo); }, 1800);
     }).catch(function () { toast("Microphone permission was denied."); });
   }
   $("recNo").onclick = function () { if (rec) rec.stop(false); };
   $("recGo").onclick = function () { if (rec) rec.stop(true); };
-  function pickImg(inp) {
-    var file = inp.files && inp.files[0]; inp.value = ""; if (!file || !peer) return;
+  function pickImg(inp) { var f0 = inp.files && inp.files[0]; inp.value = ""; if (f0) pickImgFile(f0); }
+  function pickImgFile(file) {
+    if (!file || !peer) return;
     var to0 = peer.id, q0 = replyTo;
-    if (isLive()) {
-      toast("Sending photo…");
+    if (!PREVIEW && sb) {
       var im0 = new Image(), u0 = URL.createObjectURL(file);
       im0.onload = function () {
         var k = Math.min(1, 1280 / Math.max(im0.width, im0.height)), c = document.createElement("canvas"); c.width = Math.round(im0.width * k); c.height = Math.round(im0.height * k);
         c.getContext("2d").drawImage(im0, 0, 0, c.width, c.height); URL.revokeObjectURL(u0);
         c.toBlob(function (bl) {
-          if (!bl) return toast("That image can't be opened.");
-          chatUpload(bl, "jpg").then(function (url) { stopReply(); return sendRaw("\u0001i|" + url, to0, q0); }).catch(function (e) { toast(nice(e)); });
+          if (!bl) return warn("That image can't be opened.");
+          stopReply(); sendUp("photo", bl, 0, to0, q0, "jpg").catch(function (e) { warn(nice(e)); });
         }, "image/jpeg", 0.82);
       };
-      im0.onerror = function () { URL.revokeObjectURL(u0); toast("That image can't be opened."); }; im0.src = u0; return;
+      im0.onerror = function () { URL.revokeObjectURL(u0); warn("That image can't be opened."); }; im0.src = u0; return;
     }
     var r = new FileReader();
     r.onload = function () {
@@ -3304,13 +3397,13 @@ $("storyFile").addEventListener("change", function () {
         var k = Math.min(1, 720 / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
         c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); sendRaw("\u0001i|" + c.toDataURL("image/jpeg", 0.7));
       };
-      im.onerror = function () { toast("That image can't be opened."); }; im.src = r.result;
+      im.onerror = function () { warn("That image can't be opened."); }; im.src = r.result;
     };
     r.readAsDataURL(file);
   }
   function clean(t) { return String(t == null ? "" : t).replace(/\|/g, "/").replace(/[\r\n]+/g, " ").slice(0, 60); }
   function saveDoc(x) {
-    if (!ownUrl(x.url)) return toast("File not found.");
+    if (!ownUrl(x.url)) return warn("File not found.");
     fetch(x.url).then(function (r) { return r.blob(); }).then(function (b) { var a = el("a"); a.href = URL.createObjectURL(b); a.download = x.name; document.body.appendChild(a); a.click(); a.remove(); }).catch(function () { toast("Couldn’t download that file."); });
   }
   function sendLocation() {
@@ -3332,11 +3425,11 @@ $("storyFile").addEventListener("change", function () {
   $("pickDoc").onchange = function () {
     var f = this.files && this.files[0]; this.value = ""; if (!f || !peer) return;
     var ext = (f.name.split(".").pop() || "").toLowerCase(), mime = DOCM[ext];
-    if (!mime) return toast("That file type isn’t supported. Use PDF, Word, Excel, PowerPoint, text or zip.");
-    if (f.size > 30 * 1024 * 1024) return toast("That file is larger than 30 MB.");
-    if (!isLive()) return toast("Documents need the live app.");
-    var to = peer.id, q = replyTo; toast("Sending document…");
-    chatUpload(new Blob([f], { type: mime }), ext).then(function (url) { stopReply(); return sendRaw("\u0001d|" + clean(f.name) + "|" + f.size + "|" + url, to, q); }).catch(function (e) { toast(nice(e)); });
+    if (!mime) return warn("That file type isn’t supported. Use PDF, Word, Excel, PowerPoint, text or zip.");
+    if (f.size > 30 * 1024 * 1024) return warn("That file is larger than 30 MB.");
+    if (PREVIEW || !sb) return toast("Documents need the live app.");
+    var to = peer.id, q = replyTo; 
+    stopReply(); sendUp("doc", new Blob([f], { type: mime }), 0, to, q, ext, { name: clean(f.name), size: f.size }).catch(function (e) { warn(nice(e)); });
   };
   $("pickAudF").onchange = function () { takeFile(this, "voice"); };
   function soon() { toast("Coming soon."); }
@@ -3408,13 +3501,54 @@ $("storyFile").addEventListener("change", function () {
     syncPeerMenu = function () { _spm(); var off = !peer || peer.isGroup; pv.hidden = ps.hidden = pc.hidden = px.hidden = off; if (!off) [].forEach.call($("msgs").querySelectorAll(".bub"), function (b) { b.style.display = ""; }); };
     syncPeerMenu();
   })();
-  function onlineLabel() { $("onlineName").textContent = hideOn() ? "Hidden" : "Shown"; }
-  $("mOnline").onclick = function () {
-    if (!me) return; var off = !hideOn();
+  var hideFrom = {};
+  function onlineLabel() { var n = Object.keys(hideFrom).length; $("onlineName").textContent = hideOn() ? "Hidden" : (n ? "Hidden from " + n : "Shown"); }
+  function loadHideFrom() {
+    if (!me || PREVIEW || OFFLINE || !sb) return Promise.resolve();
+    return sb.from("status_hidden_from").select("viewer").eq("owner", me.id).then(function (r) {
+      if (!r || r.error) return; hideFrom = {}; (r.data || []).forEach(function (x) { hideFrom[x.viewer] = 1; }); onlineLabel();
+    }).catch(function () {});
+  }
+  function setHideFrom(id, on) {
+    var was = !!hideFrom[id]; if (on) hideFrom[id] = 1; else delete hideFrom[id]; onlineLabel();
+    if (PREVIEW || OFFLINE) return Promise.resolve();
+    var q = on ? sb.from("status_hidden_from").upsert({ owner: me.id, viewer: id }) : sb.from("status_hidden_from").delete().eq("owner", me.id).eq("viewer", id);
+    return q.then(function (r) { if (r && r.error) { if (was) hideFrom[id] = 1; else delete hideFrom[id]; onlineLabel(); throw r.error; } });
+  }
+  function clearHideFrom() {
+    hideFrom = {}; onlineLabel();
+    if (PREVIEW || OFFLINE) return;
+    sb.from("status_hidden_from").delete().eq("owner", me.id).then(function () {}).catch(function () {});
+  }
+  function setHideAll(off) {
     try { localStorage.setItem("ak_hideon_" + me.id, off ? "1" : "0"); } catch (e) {}
     onlineLabel();
-    if (off) toast("Online status hidden. You also won't see others' status."); else { toast("Online status shown."); if (!PREVIEW && !OFFLINE) sb.rpc("heartbeat", { p_away: document.hidden }).catch(function () {}); }
+    if (!PREVIEW && !OFFLINE) saveMe({ show_online: !off }).catch(function () {}); else me.show_online = !off;
+    if (off) toast("Your online status is hidden from everyone. You can still see theirs."); else if (!PREVIEW && !OFFLINE) sb.rpc("heartbeat", { p_away: document.hidden }).catch(function () {});
     loadOnline(); drawChats(); if (peer) drawPeer();
+  }
+  function pickHidden() {
+    var ids = {};
+    Object.keys(contacts || {}).forEach(function (i) { ids[i] = 1; });
+    (chats || []).forEach(function (c) { if (c && c.peer && !isG(c.peer)) ids[c.peer] = 1; });
+    Object.keys(hideFrom).forEach(function (i) { ids[i] = 1; });
+    var list = Object.keys(ids).filter(function (i) { return i !== me.id && people[i]; });
+    if (!list.length) return actSheet("You have no contacts or chats yet", []);
+    actSheet("Tap a person to hide or show your online status to them", list.map(function (id) {
+      var h = !!hideFrom[id];
+      return { t: (h ? "🙈 Hidden from " : "👁 Can see you: ") + nm(people[id]), fn: function () {
+        setHideFrom(id, !h).then(pickHidden, function (e) { warn(nice(e)); pickHidden(); });
+      } };
+    }));
+  }
+  $("mOnline").onclick = function () {
+    if (!me) return;
+    var all = hideOn(), n = Object.keys(hideFrom).length;
+    actSheet("Who can see when you are online?", [
+      { t: (!all && !n ? "✅ " : "") + "Everyone", fn: function () { clearHideFrom(); if (all) setHideAll(false); else toast("Your online status is shown to everyone."); loadOnline(); } },
+      { t: (all ? "✅ " : "") + "Nobody", fn: function () { if (!all) setHideAll(true); } },
+      { t: (!all && n ? "✅ " : "") + "Everyone except…" + (n ? " (" + n + ")" : ""), fn: function () { if (all) setHideAll(false); pickHidden(); } }
+    ]);
   };
   onlineLabel(); document.addEventListener("click", onlineLabel);
   $("peerMore").onclick = function (e) { e.stopPropagation(); $("peerMenu").hidden = !$("peerMenu").hidden; };
@@ -3437,6 +3571,7 @@ $("storyFile").addEventListener("change", function () {
   ["cMute", "cSpk"].forEach(function (i) { $(i).onclick = function () { this.setAttribute("aria-pressed", this.getAttribute("aria-pressed") !== "true"); }; });
   $("back").addEventListener("click", function () { endCall(); if (rec) rec.stop(false); $("emo").hidden = true; });
   $("fab").onclick = function () { openTab("contacts"); };
+  $("aiFab").onclick = function (e) { if (e) { e.preventDefault(); e.stopPropagation(); } var a = document.createElement("a"); a.href = "https://benjaminfridayojonimi-cpu.github.io/ak-ai/"; a.target = "_blank"; a.rel = "noopener noreferrer"; document.body.appendChild(a); a.click(); a.remove(); };
   $("hBack").onclick = function () { openTab("chats"); };
 
   /* ---------- feed: videos play as you scroll, post music plays quietly in the background ---------- */
@@ -3469,8 +3604,9 @@ $("storyFile").addEventListener("change", function () {
   var curSoc = null, srCtx = null, snPhoto = "", smCtx = null;
   /* ---------- Societies: saved on the server. Groups inside a society can also appear in Chats, if the owner chooses ---------- */
   var sCache = [];
-  function socLoad() { return []; }
-  function socSave() {}
+  function socKey() { return "ak_soc_" + (me ? me.id : ""); }
+  function socLoad() { try { var v = JSON.parse(localStorage.getItem(socKey())); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function socSave() { try { localStorage.setItem(socKey(), JSON.stringify(sCache)); } catch (e) {} }
   function getSoc(id) { return sCache.filter(function (x) { return x.id === id; })[0]; }
   function sqEl(content, size, bg) {
     var d = el("div", "sq"); d.style.width = d.style.height = size + "px"; d.style.fontSize = Math.round(size * 0.45) + "px"; if (bg) d.style.background = bg;
@@ -3492,7 +3628,7 @@ $("storyFile").addEventListener("change", function () {
       mem.forEach(function (r) { var s = by[r.society_id]; if (!s) return; s.members.push(r.user_id); if (r.role === "admin") s.admins.push(r.user_id); });
       sg.forEach(function (r) { var s = by[r.society_id]; if (s) s.groups.push("G" + r.group_id); });
       an.slice().reverse().forEach(function (a) { var s = by[a.society_id]; if (s) s.ann.push({ id: a.id, by: a.sender, body: a.body, at: a.created_at }); });
-      sCache = Object.keys(by).map(function (k) { return by[k]; });
+      sCache = Object.keys(by).map(function (k) { return by[k]; }); socSave();
       return sCache;
     });
   }
@@ -3516,7 +3652,7 @@ $("storyFile").addEventListener("change", function () {
   function openSocGroup(gid) {
     var g = gGet(gid); if (!g) return;
     if (g.members.indexOf(me.id) >= 0) return openGroom(gid);
-    sb.rpc("join_society_group", { p_gid: gid.slice(1) }).then(must).then(loadGroups).then(function () { openGroom(gid); toast("You joined the group."); }).catch(function (e) { toast(nice(e)); });
+    sb.rpc("join_society_group", { p_gid: gid.slice(1) }).then(must).then(loadGroups).then(function () { openGroom(gid); toast("You joined the group."); }).catch(function (e) { warn(nice(e)); });
   }
   function whereOf(gid) { var g = gGet(gid), sx = sCache.filter(function (x) { return x.groups.indexOf(gid) >= 0; })[0]; var gn = g ? g.name : "a group"; return (sx ? sx.name + " · " : "") + gn; }
   function socUnread(s) { return s.groups.reduce(function (a, gid) { var g = gGet(gid); return a + (g ? gUnread(g) : 0); }, 0); }
@@ -3578,7 +3714,7 @@ $("storyFile").addEventListener("change", function () {
     if (s.owner === me.id || s.admins.indexOf(me.id) >= 0) { var mb = el("button", "btn alt", "👥 Manage members"); mb.style.marginBottom = "10px"; mb.onclick = function () { openSocMembers(id); }; box.appendChild(mb); }
     if (s.owner === me.id) {
       var pb = el("button", "gtap", "🖼️ Change society photo"); pb.type = "button";
-      pb.onclick = function () { gPhoto(function (d) { uploadPhoto(d, me.id + "/s-" + id.slice(1) + ".jpg").then(function (u) { return sb.rpc("set_society_photo", { p_sid: id.slice(1), p_photo: u }); }).then(must).then(loadSocieties).then(function () { openSoc(id); toast("Society photo saved."); }).catch(function (err) { toast(nice(err)); }); }); };
+      pb.onclick = function () { gPhoto(function (d) { uploadPhoto(d, me.id + "/s-" + id.slice(1) + ".jpg").then(function (u) { return sb.rpc("set_society_photo", { p_sid: id.slice(1), p_photo: u }); }).then(must).then(loadSocieties).then(function () { openSoc(id); toast("Society photo saved."); }).catch(function (err) { warn(nice(err)); }); }); };
       box.append(pb);
     }
     box.appendChild(el("h3", null, "Groups in this society"));
@@ -3593,11 +3729,11 @@ $("storyFile").addEventListener("change", function () {
     if (!gs.length) box.appendChild(el("div", "empty", "No groups yet. Use + to add one."));
   }
   function deleteSociety(id) {
-    sb.rpc("delete_society", { p_sid: id.slice(1) }).then(must).then(loadGroups).then(loadSocieties).then(function () { curSoc = null; closeAll(); openTab("society"); toast("Society deleted."); }).catch(function (err) { toast(nice(err)); });
+    sb.rpc("delete_society", { p_sid: id.slice(1) }).then(must).then(loadGroups).then(loadSocieties).then(function () { curSoc = null; closeAll(); openTab("society"); toast("Society deleted."); }).catch(function (err) { warn(nice(err)); });
   }
   $("socDel").onclick = function (e) {
     e.stopPropagation(); var sx = getSoc(curSoc); if (sx && sx.owner === me.id) return confirmName(sx.name, "Delete society?", function () { deleteSociety(curSoc); }); if (this.textContent !== "Tap again to confirm") { this.textContent = "Tap again to confirm"; return; }
-    sb.rpc(getSoc(curSoc) && getSoc(curSoc).owner === me.id ? "delete_society" : "leave_society", { p_sid: curSoc.slice(1) }).then(must).then(loadSocieties).then(function () { curSoc = null; closeAll(); openTab("society"); }).catch(function (err) { toast(nice(err)); });
+    sb.rpc(getSoc(curSoc) && getSoc(curSoc).owner === me.id ? "delete_society" : "leave_society", { p_sid: curSoc.slice(1) }).then(must).then(loadSocieties).then(function () { curSoc = null; closeAll(); openTab("society"); }).catch(function (err) { warn(nice(err)); });
   };
   $("socAdd").onclick = function () { sheet("s-sgrp"); $("sgName").value = ""; say($("sgf"), ""); $("sgName").focus(); };
   $("sgBack").onclick = function () { openSoc(curSoc); };
@@ -3625,7 +3761,7 @@ $("storyFile").addEventListener("change", function () {
   $("srForm").addEventListener("submit", function (e) {
     e.preventDefault(); var body = $("srText").value.trim(); if (!body || !srCtx) return;
     var s = getSoc(srCtx.sid); if (!s || s.admins.indexOf(me.id) < 0) return toast("Only society admins can post announcements.");
-    sb.from("society_announcements").insert({ society_id: srCtx.sid.slice(1), body: body }).then(must).then(function () { $("srText").value = ""; return loadSocieties(); }).then(function () { drawSR(true); }).catch(function (err) { toast(nice(err)); });
+    sb.from("society_announcements").insert({ society_id: srCtx.sid.slice(1), body: body }).then(must).then(function () { $("srText").value = ""; return loadSocieties(); }).then(function () { drawSR(true); }).catch(function (err) { warn(nice(err)); });
   });
   function openSocMembers(sid) {
     smCtx = { sid: sid }; sheet("s-smem"); var s = getSoc(sid), box = $("smList"); box.textContent = "";
@@ -3635,7 +3771,7 @@ $("storyFile").addEventListener("change", function () {
       var l = el("label", "item"), c = el("input"); c.type = "checkbox"; c.value = p.id; c.checked = s.members.indexOf(p.id) >= 0; c.style.cssText = "width:20px;height:20px;accent-color:var(--ac)";
       var n = el("div", "info"); n.append(el("b", null, nm(p)), el("small", null, "@" + p.username)); if (s.owner === me.id && p.id !== me.id) {
         var rb = el("button", "btn alt", s.admins.indexOf(p.id) >= 0 ? "Remove admin" : "Make admin"); rb.type = "button"; rb.style.cssText = "padding:6px 10px;font-size:12px";
-        rb.onclick = function (e) { e.preventDefault(); e.stopPropagation(); sb.rpc("set_society_role", { p_sid: sid.slice(1), p_uid: p.id, p_role: s.admins.indexOf(p.id) >= 0 ? "member" : "admin" }).then(must).then(loadSocieties).then(function () { openSocMembers(sid); }).catch(function (err) { toast(nice(err)); }); };
+        rb.onclick = function (e) { e.preventDefault(); e.stopPropagation(); sb.rpc("set_society_role", { p_sid: sid.slice(1), p_uid: p.id, p_role: s.admins.indexOf(p.id) >= 0 ? "member" : "admin" }).then(must).then(loadSocieties).then(function () { openSocMembers(sid); }).catch(function (err) { warn(nice(err)); }); };
         l.append(avatar(p), n, rb, c);
       } else l.append(avatar(p), n, c);
       box.appendChild(l);
@@ -3648,7 +3784,7 @@ $("storyFile").addEventListener("change", function () {
     var jobs = [];
     if (add.length) jobs.push(sb.rpc("add_society_members", { p_sid: smCtx.sid.slice(1), p_ids: add }).then(must));
     rem.forEach(function (uid) { jobs.push(sb.rpc("remove_society_member", { p_sid: smCtx.sid.slice(1), p_uid: uid }).then(must)); });
-    Promise.all(jobs).then(loadSocieties).then(function () { openSoc(smCtx.sid); toast("Saved."); }).catch(function (err) { toast(nice(err)); });
+    Promise.all(jobs).then(loadSocieties).then(function () { openSoc(smCtx.sid); toast("Saved."); }).catch(function (err) { warn(nice(err)); });
   };
   (function () { var lg = document.getElementById("mark"); if (!lg) return; [].forEach.call(document.querySelectorAll("#auth .view"), function (v) { if (v.querySelector(".alogo")) return; var i = document.createElement("img"); i.className = "alogo"; i.alt = "AK Chaty"; i.src = lg.src; v.insertBefore(i, v.firstChild); var t = document.createElement("p"); t.className = "atag"; t.textContent = "WORLD AT HAND, ANYTIME, ANYWHERE"; v.insertBefore(t, i.nextSibling); }); })();
 
@@ -3720,7 +3856,7 @@ $("storyFile").addEventListener("change", function () {
     var jobs = gKnown.filter(function (id) { return now.indexOf(id) < 0; }).map(function (id) {
       return sb.rpc("leave_group", { p_gid: id.slice(1) }).then(must).catch(function () {});
     });
-    gCache.forEach(function (g) { jobs.push(gPush(g).catch(function (e) { toast(nice(e)); })); });
+    gCache.forEach(function (g) { jobs.push(gPush(g).catch(function (e) { warn(nice(e)); })); });
     Promise.all(jobs).then(function () {
       gBusy = false;
       if (gAgain) return gRun();
@@ -3735,23 +3871,23 @@ $("storyFile").addEventListener("change", function () {
       g.srv = true; g.code = row.invite_code; g.owner = me.id; g.admins = [me.id];
       g._s = { meta: null, mem: [me.id], read: 0, adm: [me.id] };
       return gPush(g);
-    }).catch(function (e) { gCache = gCache.filter(function (x) { return x !== g; }); toast(nice(e)); });
+    }).catch(function (e) { gCache = gCache.filter(function (x) { return x !== g; }); warn(nice(e)); });
   }
   function gPush(g) {
     if (g.photo && g.photo.indexOf("data:") === 0) return uploadPhoto(g.photo, me.id + "/g-" + g.id.slice(1) + ".jpg").then(function (u) { g.photo = u; return gPush(g); });
     if (!g.srv) return gCreate(g);
     var sid = g.id.slice(1), s = g._s || {}, jobs = [], meta = gMeta(g), mem = g.members.slice(), prev = (s.mem || []).slice();
     var adm = g.admins.slice(), pa = (s.adm || []).slice();
-    if (gIsAdmin(g)) adm.filter(function (x) { return pa.indexOf(x) < 0; }).forEach(function (uid) { jobs.push(sb.rpc("set_group_role", { p_gid: sid, p_uid: uid, p_role: "admin" }).then(must).catch(function (e) { toast("Group settings: " + nice(e)); })); });
-    if (gIsAdmin(g)) pa.filter(function (x) { return adm.indexOf(x) < 0 && x !== g.owner; }).forEach(function (uid) { jobs.push(sb.rpc("set_group_role", { p_gid: sid, p_uid: uid, p_role: "member" }).then(must).catch(function (e) { toast("Admin change: " + nice(e)); })); });
+    if (gIsAdmin(g)) adm.filter(function (x) { return pa.indexOf(x) < 0; }).forEach(function (uid) { jobs.push(sb.rpc("set_group_role", { p_gid: sid, p_uid: uid, p_role: "admin" }).then(must).catch(function (e) { warn("Group settings: " + nice(e)); })); });
+    if (gIsAdmin(g)) pa.filter(function (x) { return adm.indexOf(x) < 0 && x !== g.owner; }).forEach(function (uid) { jobs.push(sb.rpc("set_group_role", { p_gid: sid, p_uid: uid, p_role: "member" }).then(must).catch(function (e) { warn("Admin change: " + nice(e)); })); });
     var rd = (g.reads && g.reads[me.id]) || 0;
-    if (JSON.stringify(meta) !== s.meta && gIsAdmin(g)) jobs.push(sb.from("groups").update(meta).eq("id", sid).then(must).catch(function (e) { toast("Admin change: " + nice(e)); }));
+    if (JSON.stringify(meta) !== s.meta && gIsAdmin(g)) jobs.push(sb.from("groups").update(meta).eq("id", sid).then(must).catch(function (e) { warn("Admin change: " + nice(e)); }));
     mem.filter(function (x) { return prev.indexOf(x) < 0; }).forEach(function (uid) {
-      jobs.push(sb.rpc("add_group_members", { p_gid: sid, p_ids: [uid] }).then(must).catch(function (e) { toast("Members: " + nice(e)); }));
+      jobs.push(sb.rpc("add_group_members", { p_gid: sid, p_ids: [uid] }).then(must).catch(function (e) { warn("Members: " + nice(e)); }));
     });
     prev.filter(function (x) { return mem.indexOf(x) < 0; }).forEach(function (uid) {
       var call = uid === me.id ? sb.rpc("leave_group", { p_gid: sid }) : sb.rpc("remove_group_member", { p_gid: sid, p_uid: uid });
-      jobs.push(call.then(must).catch(function (e) { toast("Members: " + nice(e)); }));
+      jobs.push(call.then(must).catch(function (e) { warn("Members: " + nice(e)); }));
     });
     if (rd && rd !== s.read) jobs.push(sb.rpc("mark_group_read", { p_gid: sid }).then(must).catch(function () {}));
     g.msgs.slice().forEach(function (m) {
@@ -3759,10 +3895,10 @@ $("storyFile").addEventListener("change", function () {
         jobs.push(sb.from("group_messages").insert({ group_id: sid, body: m.body || "", forwarded: !!m.forwarded, system: !!m.sys, sender: me.id })
           .select("id,created_at").single().then(must).then(function (row) {
             m.id = row.id; m.srv = true; m.created_at = row.created_at; m.t = new Date(row.created_at).getTime(); m._k = gK(m);
-          }).catch(function (e) { g.msgs = g.msgs.filter(function (x) { return x !== m; }); toast("Message not sent: " + nice(e)); }));
+          }).catch(function (e) { g.msgs = g.msgs.filter(function (x) { return x !== m; }); warn("Message not sent: " + nice(e)); }));
       } else if (m._k !== gK(m)) {
         jobs.push(sb.from("group_messages").update({ body: m.body || "", deleted: !!m.deleted }).eq("id", m.id).then(must)
-          .then(function () { m._k = gK(m); }).catch(function (e) { toast("Edit not saved: " + nice(e)); }));
+          .then(function () { m._k = gK(m); }).catch(function (e) { warn("Edit not saved: " + nice(e)); }));
       }
     });
     return Promise.all(jobs).then(function () { g._s = { meta: JSON.stringify(meta), mem: mem, read: rd, adm: adm }; });
@@ -3825,6 +3961,18 @@ $("storyFile").addEventListener("change", function () {
     var m = g.msgs[g.msgs.length - 1]; if (!m) return g.members.length + " members";
     if (m.deleted) return "Message deleted"; var who = m.sender || m.by; return m.sys ? m.body : (who === me.id ? "You: " : gName(who) + ": ") + (typeof pv === "function" ? pv(m.body) : m.body);
   }
+  function pendClockEl() { var ck = el("span", "pendclk"); ck.innerHTML = '<svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 1.5"/></svg>'; return ck; }
+  function pendMerge(cl) {
+    var out = cl.slice(), ob = []; try { ob = me ? outGet() : []; } catch (e) { ob = []; }
+    var latest = {}; ob.forEach(function (x) { if (!x || !x.to || isG(x.to)) return; if (!latest[x.to] || x.t > latest[x.to].t) latest[x.to] = x; });
+    Object.keys(latest).forEach(function (k) {
+      var it = latest[k], i = -1; out.forEach(function (c, j) { if (c.peer === it.to) i = j; });
+      if (i >= 0 && new Date(out[i].created_at).getTime() >= it.t) return;
+      var row = { peer: it.to, body: localBody(it), deleted: false, mine: true, created_at: new Date(it.t).toISOString(), read_at: null, delivered_at: null, unread: 0, pending: true };
+      if (i >= 0) out[i] = row; else out.push(row);
+    });
+    return out;
+  }
   function tickFill(k, dbl) { k.appendChild(el("i", "o")); if (dbl) k.appendChild(el("i", "o")); }
   function tickEl(readAt, deliveredAt, gseen) { var k = el("span", "tick" + (readAt ? " read" : "") + (gseen ? " gseen" : "") + (!readAt && deliveredAt ? " dlvd" : ""), ""); tickFill(k, !!(readAt || deliveredAt)); k.title = readAt ? "Read" : deliveredAt ? "Delivered" : "Sent"; return k; }
   function gRow(g) {
@@ -3841,7 +3989,7 @@ $("storyFile").addEventListener("change", function () {
     var i = document.createElement("input"); i.type = "file"; i.accept = "image/*";
     i.onchange = function () {
       var f = i.files && i.files[0]; if (!f) return; var r = new FileReader();
-      r.onload = function () { var im = new Image(); im.onload = function () { var k = 200 / Math.max(im.width, im.height, 200), c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); cb(c.toDataURL("image/jpeg", 0.75)); }; im.onerror = function () { toast("That file is not a picture."); }; im.src = r.result; };
+      r.onload = function () { var im = new Image(); im.onload = function () { var k = 200 / Math.max(im.width, im.height, 200), c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); cb(c.toDataURL("image/jpeg", 0.75)); }; im.onerror = function () { warn("That file is not a picture."); }; im.src = r.result; };
       r.readAsDataURL(f);
     };
     i.click();
@@ -3889,7 +4037,7 @@ $("storyFile").addEventListener("change", function () {
       w.append(sqEl(g.photo || "👥", 44), n, b); box.appendChild(w);
     });
   }
-  function gJoin(id) { var jg = gGet(id); if (!PREVIEW && sb && !OFFLINE && jg && jg.srv) return sb.rpc("join_public_group", { p_gid: id.slice(1) }).then(must).then(function () { return loadGroups(); }).then(function () { openGroom(id); toast("You joined the group."); }).catch(function (e) { toast(nice(e)); }); gUpd(id, function (g) { if (g.members.indexOf(me.id) < 0) { g.members.push(me.id); gSys(g, gName(me.id) + " joined"); } }); openGroom(id); toast("You joined the group."); }
+  function gJoin(id) { var jg = gGet(id); if (!PREVIEW && sb && !OFFLINE && jg && jg.srv) return sb.rpc("join_public_group", { p_gid: id.slice(1) }).then(must).then(function () { return loadGroups(); }).then(function () { openGroom(id); toast("You joined the group."); }).catch(function (e) { warn(nice(e)); }); gUpd(id, function (g) { if (g.members.indexOf(me.id) < 0) { g.members.push(me.id); gSys(g, gName(me.id) + " joined"); } }); openGroom(id); toast("You joined the group."); }
   $("gjf").addEventListener("submit", function (e) {
     e.preventDefault(); var c = $("gjCode").value.trim().toUpperCase(); if (!c) return say($("gjf"), "Enter the invite code.");
     var g = gAll().filter(function (x) { return x.code === c; })[0];
@@ -3925,10 +4073,82 @@ $("storyFile").addEventListener("change", function () {
     if (peer && peer.isGroup) return Promise.resolve({ data: [], error: null });
     return sb.from("messages").select("*").or("and(sender.eq." + me.id + ",recipient.eq." + id + "),and(sender.eq." + id + ",recipient.eq." + me.id + ")").order("id", { ascending: false }).limit(n || 200);
   }
-  function msgIns(row) {
-    if (OFFLINE || navigator.onLine === false) return Promise.resolve({ error: { message: NETMSG } });
+  var flushing = false, upNow = {};
+  function sizeTxt(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : (n / 1024).toFixed(1) + " kB"; }
+  function outKey() { return "ak_out_" + (me ? me.id : ""); }
+  function outGet() { try { var v = JSON.parse(localStorage.getItem(outKey())); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function outSet(l) { try { localStorage.setItem(outKey(), JSON.stringify(l)); } catch (e) {} try { if (me && typeof redrawChatsIfShown === "function") redrawChatsIfShown(); } catch (e) {} }
+  function outAdd(it) { var l = outGet(); it.lid = "o" + Date.now() + Math.random().toString(36).slice(2, 6); it.t = Date.now(); l.push(it); outSet(l); return it; }
+  function outDel(lid) { outSet(outGet().filter(function (x) { return x.lid !== lid; })); }
+  function localBody(it) { if (it.body) return it.body; if (it.kind === "doc") return "\u0001d|" + it.name + "|" + (it.size || 0) + "|"; return "\u0001m|" + it.kind + "|" + (it.secs || 0) + "|" + it.mkey; }
+  function pendingFor(id) {
+    if (isG(id) || !me) return [];
+    return outGet().filter(function (x) { return x.to === id; }).map(function (x) { return { id: x.lid, sender: me.id, recipient: id, body: localBody(x), created_at: new Date(x.t).toISOString(), reply_to: x.reply_to || null, pending: true, up: !!upNow[x.lid], bsize: x.bsize || 0 }; });
+  }
+  function redrawPending(id) {
+    if (!peer || peer.id !== id) return;
+    msgs = msgs.filter(function (m) { return !m.pending; }).concat(pendingFor(id)); drawRoom();
+  }
+  function retryOut(lid) {
+    var it = outGet().filter(function (x) { return x.lid === lid; })[0]; if (!it) return;
+    upNow[lid] = true; if (peer) redrawPending(peer.id);
+    if (OFFLINE || navigator.onLine === false) { setTimeout(function () { delete upNow[lid]; if (peer) redrawPending(peer.id); }, 1500); return; }
+    flushOutbox();
+  }
+  function showPending(id) {
+    if (!peer || peer.id !== id) return;
+    msgs = msgs.filter(function (m) { return !m.pending; }).concat(pendingFor(id)); drawRoom(); var b = $("msgs"); b.scrollTop = b.scrollHeight;
+  }
+  function queueOut(row) { outAdd({ to: row.recipient, body: row.body, reply_to: row.reply_to || null }); }
+  function queueMedia(kind, blob, secs, to, quoted, ext, extra) {
+    var key = "q" + Date.now() + Math.random().toString(36).slice(2, 6);
+    return mstore.put(key, blob).then(function () { var it0 = outAdd({ to: to, mkey: key, kind: kind, secs: secs || 0, ext: ext, name: extra && extra.name, size: extra && extra.size, bsize: blob.size, reply_to: quoted || null }); if (navigator.onLine !== false && !OFFLINE) upNow[it0.lid] = true; showPending(to); });
+  }
+  function upBody(kind, secs, url, extra) { return kind === "photo" ? "\u0001i|" + url : kind === "doc" ? "\u0001d|" + extra.name + "|" + extra.size + "|" + url : "\u0001u|" + kind + "|" + (secs || 0) + "|" + url; }
+  function sendUp(kind, blob, secs, to, quoted, ext, extra) {
+    to = to || (peer && peer.id); if (!to) return Promise.resolve();
+    if (quoted === undefined) { quoted = replyTo; stopReply(); }
+    return queueMedia(kind, blob, secs, to, quoted, ext, extra).then(function () { return flushOutbox(); });
+  }
+  function cancelOut(lid) { outDel(lid); if (peer) showPending(peer.id); }
+  function fetchLocal(key, url) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error("download"); return r.blob(); }).then(function (b) { mstore.put(key, b); return (mediaUrls[key] = URL.createObjectURL(b)); });
+  }
+  function outBody(it) {
+    if (it.body) return Promise.resolve(it.body);
+    return mstore.get(it.mkey).then(function (blob) {
+      if (!blob) return null;
+      return chatUpload(blob, it.ext || "bin").then(function (url) { mstore.put("u:" + url, blob); mediaUrls["u:" + url] = URL.createObjectURL(blob); return upBody(it.kind, it.secs, url, { name: it.name, size: it.size }); });
+    });
+  }
+  function flushOutbox() {
+    if (flushing || !me || PREVIEW || OFFLINE || !sb || navigator.onLine === false) return Promise.resolve();
+    var list = outGet(); if (!list.length) return Promise.resolve();
+    flushing = true; var chain = Promise.resolve();
+    list.forEach(function (it) {
+      chain = chain.then(function () {
+        if (it.mkey) { upNow[it.lid] = true; if (peer) redrawPending(peer.id); }
+        return outBody(it).then(function (body) {
+          if (!body) { outDel(it.lid); return; }
+          if (!outGet().some(function (x) { return x.lid === it.lid; })) return;
+          var row = { recipient: it.to, body: body }; if (it.reply_to) row.reply_to = it.reply_to;
+          return msgIns(row, true).then(function (r) { must(r); outDel(it.lid); });
+        }).catch(function (e) { if (isNetErr(e)) throw e; outDel(it.lid); });
+      });
+    });
+    var failed = false;
+    return chain.catch(function () { failed = true; list.forEach(function (it) { delete upNow[it.lid]; }); }).then(function () { flushing = false; if (failed && peer) redrawPending(peer.id); return peer && !isG(peer.id) && !failed ? loadRoom().catch(function () {}) : null; })
+      .then(function () { return loadChats().then(drawChats).catch(function () {}); })
+      .then(function () { if (!failed && outGet().length) return flushOutbox(); });
+  }
+  function msgIns(row, noq) {
     if (!isG(row.recipient) && isBlocked(row.recipient)) return Promise.resolve({ error: { message: "You blocked this user. Unblock to send messages." } });
-    if (!isG(row.recipient)) return sb.from("messages").insert(row);
+    if (!isG(row.recipient)) {
+      var qd = function () { queueOut(row); return { error: null, queued: true }; };
+      if (!noq && (OFFLINE || navigator.onLine === false)) return Promise.resolve(qd());
+      if (OFFLINE) return Promise.resolve({ error: { message: NETMSG } });
+      return sb.from("messages").insert(row).then(function (r) { return !noq && r.error && isNetErr(r.error) ? qd() : r; }, function (e) { if (!noq && isNetErr(e)) return qd(); throw e; });
+    }
     var g = gGet(row.recipient); if (!gCan(g, "post")) return Promise.resolve({ error: { message: "Only admins can send messages in this group." } });
     gUpd(g.id, function (x) { var t = Date.now(); x.msgs.push({ id: gid(), t: t, created_at: new Date(t).toISOString(), sender: me.id, recipient: x.id, body: row.body, reply_to: row.reply_to || null, forwarded: !!row.forwarded }); });
     return Promise.resolve({ error: null });
@@ -3958,14 +4178,14 @@ $("storyFile").addEventListener("change", function () {
     var box = $("giBody");
     box.appendChild(el("div", "gsec", "Chats and societies"));
     var t = el("button", "gtap", g.show !== false ? "👁️ Shown in Chats · tap to hide" : "👁️ Hidden from Chats · tap to show");
-    t.type = "button"; t.onclick = function () { setShow(g.id, g.show === false).then(function () { drawGinfo(); }).catch(function (err) { toast(nice(err)); }); };
+    t.type = "button"; t.onclick = function () { setShow(g.id, g.show === false).then(function () { drawGinfo(); }).catch(function (err) { warn(nice(err)); }); };
     box.appendChild(t);
     if (!sCache.length) box.appendChild(el("div", "note", "Create a society in the Society tab to add this group to it."));
     sCache.forEach(function (sx) {
       var a = el("button", "gtap", "➕ Add to " + sx.name + " (keep in Chats)"), mv = el("button", "gtap", "📦 Move to " + sx.name + " (only in the society)");
       a.type = mv.type = "button";
-      a.onclick = function () { linkGroup(sx.id, g.id, false).then(function () { toast("Added to " + sx.name + "."); drawGinfo(); }).catch(function (err) { toast(nice(err)); }); };
-      mv.onclick = function () { linkGroup(sx.id, g.id, true).then(function () { toast("Moved to " + sx.name + "."); drawGinfo(); }).catch(function (err) { toast(nice(err)); }); };
+      a.onclick = function () { linkGroup(sx.id, g.id, false).then(function () { toast("Added to " + sx.name + "."); drawGinfo(); }).catch(function (err) { warn(nice(err)); }); };
+      mv.onclick = function () { linkGroup(sx.id, g.id, true).then(function () { toast("Moved to " + sx.name + "."); drawGinfo(); }).catch(function (err) { warn(nice(err)); }); };
       box.append(a, mv);
     });
   };
@@ -4026,13 +4246,13 @@ $("storyFile").addEventListener("change", function () {
         else { if (x.owner === me0) x.owner = x.admins[0] || x.members[0]; gSys(x, gName(me0) + " left"); }
         gSave(l); gOut(); toast("You left the group.");
       }); box.appendChild(ex);
-      if (isOwner) { var dl = el("button", "gtap dng", "🗑️ Delete group for everyone"); dl.type = "button"; confirmName(g.name, "Delete group?", function () { if (PREVIEW || !g.srv) { gSave(gAll().filter(function (q) { return q.id !== g.id; })); gOut(); toast("Group deleted."); return; } sb.rpc("delete_group", { p_gid: g.id.slice(1) }).then(must).then(loadGroups).then(function () { gOut(); toast("Group deleted."); }).catch(function (err) { toast(nice(err)); }); }); box.appendChild(dl); }
+      if (isOwner) { var dl = el("button", "gtap dng", "🗑️ Delete group for everyone"); dl.type = "button"; confirmName(g.name, "Delete group?", function () { if (PREVIEW || !g.srv) { gSave(gAll().filter(function (q) { return q.id !== g.id; })); gOut(); toast("Group deleted."); return; } sb.rpc("delete_group", { p_gid: g.id.slice(1) }).then(must).then(loadGroups).then(function () { gOut(); toast("Group deleted."); }).catch(function (err) { warn(nice(err)); }); }); box.appendChild(dl); }
     });
   }
   function openGadd() { var g = gGet(gCur); if (!g) return; sheet("s-gadd"); need(Object.keys(contacts)).then(function () { gChecks($("gaList"), gFriends(g.members)); }).catch(function () { gChecks($("gaList"), gFriends(g.members)); }); }
   $("gaBack").onclick = function () { openGinfo(); };
   $("gaSave").onclick = function () {
-    var ids = gChecked($("gaList")); if (!ids.length) return toast("Choose at least one person.");
+    var ids = gChecked($("gaList")); if (!ids.length) return warn("Choose at least one person.");
     gUpd(gCur, function (x) { ids.forEach(function (i) { if (x.members.indexOf(i) < 0) x.members.push(i); }); gSys(x, gName(me.id) + " added " + ids.map(gName).join(", ")); }); openGinfo();
   };
 
@@ -4070,7 +4290,8 @@ $("storyFile").addEventListener("change", function () {
     var i = x.url.indexOf(","), bin = atob(x.url.slice(i + 1)), a = new Uint8Array(bin.length); for (var n = 0; n < bin.length; n++) a[n] = bin.charCodeAt(n);
     return Promise.resolve(new Blob([a], { type: x.url.slice(5, i).split(";")[0] }));
   }
-  function mediaEl(b) {
+  var DLPH = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="260"><rect width="200" height="260" fill="#1f2a30"/></svg>');
+  function mediaEl(b, mine) {
     if (typeof b === "string") {
       if (b.indexOf("sticker:") === 0) return el("span", "stk", b.slice(8));
       if (/^https:\/\/[^\s]+\.gif(\?[^\s]*)?$/i.test(b)) { var gi = el("img", "gifimg"); gi.alt = "GIF"; gi.src = b; return gi; }
@@ -4092,22 +4313,46 @@ $("storyFile").addEventListener("change", function () {
       cc.addEventListener("click", function (e) { if (sel.length || !/^[0-9a-f-]{36}$/i.test(x.id)) return; e.stopPropagation(); channelPage(x.id, people[x.id] || { id: x.id, full_name: x.name, username: x.username }); }); return cc;
     }
     var m = el(x.kind === "voice" ? "audio" : x.kind === "video" ? "video" : "img");
-    if (x.kind === "photo") { m.alt = "Photo"; m.style.cursor = "pointer"; m.addEventListener("click", function (e) { if (sel.length || !m.src) return; e.stopPropagation(); lightbox([m.src], 0); }); } else { m.controls = true; m.preload = "metadata"; m.playsInline = true; }
-    if (x.url && (/^data:(audio|image)\//.test(x.url) || ownUrl(x.url))) m.src = x.url;
+    if (x.kind === "photo") { m.alt = "Photo"; m.style.cursor = "pointer"; m.addEventListener("click", function (e) { if (sel.length || !m.src || m.src.indexOf("data:image/svg") === 0 || m.classList.contains("dlpend")) return; e.stopPropagation(); lightbox([m.src], 0); }); } else { m.controls = true; m.preload = "metadata"; m.playsInline = true; }
+    var dlx = x.url && ownUrl(x.url) ? { key: "u:" + x.url } : null;
+    if (x.url && /^data:(audio|image)\//.test(x.url)) m.src = x.url;
+    else if (dlx && mine) { m.src = mediaUrls[dlx.key] || x.url; m.__local = true; if (x.kind === "video") { m.controls = true; m.preload = "metadata"; } }
+    else if (dlx) { if (x.kind === "video") { m.controls = false; m.preload = "none"; } if (mediaUrls[dlx.key]) { m.src = mediaUrls[dlx.key]; m.__local = true; if (x.kind === "video") m.controls = true; } }
     else if (x.key) { if (mediaUrls[x.key]) m.src = mediaUrls[x.key]; else mstore.get(x.key).then(function (f) { if (f) m.src = mediaUrls[x.key] = URL.createObjectURL(f); else (m.__w || m).replaceWith(document.createTextNode(KINDS[x.kind] + " is no longer on this device")); }); }
     if (x.kind === "voice") {
       m.controls = false; m.style.display = "none";
       var aw = el("div", "aplayer"), pb = el("button", null, "▶"), rg = el("input"), tm = el("small", null, x.secs ? fmtT(x.secs) : "0:00");
       pb.type = "button"; rg.type = "range"; rg.min = 0; rg.max = 1000; rg.value = 0;
       var dur = function () { return isFinite(m.duration) && m.duration > 0 ? m.duration : (x.secs || 0); };
-      pb.addEventListener("click", function (e) { e.stopPropagation(); if (m.paused) { var pr = m.play(); if (pr && pr.catch) pr.catch(function () {}); } else m.pause(); });
+      pb.addEventListener("click", function (e) {
+        e.stopPropagation(); if (m.__pend) return;
+        if (m.__need) { pb.classList.add("busy"); fetchLocal(dlx.key, x.url).then(function (obj) { m.src = obj; m.__need = false; m.__local = true; pb.classList.remove("busy"); pb.textContent = "▶"; }).catch(function () { pb.classList.remove("busy"); }); return; }
+        if (m.paused) { var pr = m.play(); if (pr && pr.catch) pr.catch(function () {}); } else m.pause(); });
       m.addEventListener("play", function () { pb.textContent = "⏸"; }); m.addEventListener("pause", function () { pb.textContent = "▶"; });
       m.addEventListener("ended", function () { pb.textContent = "▶"; rg.value = 0; tm.textContent = fmtT(Math.round(dur())); });
       m.addEventListener("timeupdate", function () { var d = dur(); if (d > 0) rg.value = Math.round(m.currentTime / d * 1000); tm.textContent = fmtT(Math.round(m.currentTime)); });
       m.addEventListener("loadedmetadata", function () { if (m.paused && dur() > 0) tm.textContent = fmtT(Math.round(dur())); });
       rg.addEventListener("input", function () { var d = dur(); if (d > 0) m.currentTime = d * rg.value / 1000; });
       ["pointerdown", "click", "touchstart"].forEach(function (ev) { rg.addEventListener(ev, function (e) { e.stopPropagation(); }); });
+      if (dlx && !m.__local && !mine) mstore.get(dlx.key).then(function (f) { if (f) { m.src = mediaUrls[dlx.key] = URL.createObjectURL(f); m.__local = true; } else { m.__need = true; pb.textContent = "⬇"; } });
       aw.append(pb, rg, tm, m); m.__w = aw; return aw;
+    }
+    if (dlx && (x.kind === "photo" || x.kind === "video")) {
+      var mw = el("div", "mw"); mw.append(m);
+      if (!m.__local) {
+        if (x.kind === "photo") m.src = DLPH;
+        mstore.get(dlx.key).then(function (f) {
+          if (f) { m.src = mediaUrls[dlx.key] = URL.createObjectURL(f); m.__local = true; m.classList.remove("dlpend"); if (x.kind === "video") m.controls = true; return; }
+          /* not downloaded yet: show a blurred, unclear preview with a download arrow */
+          m.classList.add("dlpend"); m.src = x.kind === "video" ? x.url + "#t=0.1" : x.url; if (x.kind === "video") m.preload = "metadata";
+          var db = el("button", "dlbtn", "⬇"); db.type = "button"; db.setAttribute("aria-label", "Download"); mw.appendChild(db);
+          db.addEventListener("click", function (e) {
+            e.stopPropagation(); if (sel.length) return; db.classList.add("busy");
+            fetchLocal(dlx.key, x.url).then(function (obj) { m.classList.remove("dlpend"); m.src = obj; m.__local = true; if (x.kind === "video") m.controls = true; db.remove(); }).catch(function () { db.classList.remove("busy"); });
+          });
+        });
+      }
+      return mw;
     }
     return m;
   }
@@ -4118,18 +4363,30 @@ $("storyFile").addEventListener("change", function () {
   function whoSent(m) { return m.sender === me.id ? "You" : peer.isGroup ? gName(m.sender) : nm(peer); }
   function picked_() { return sel.map(byMsg).filter(Boolean); }
 
+  function voiceWrap(md, s, m, mine) {
+    var pb = md.querySelector("button"), rg = md.querySelector("input,.pdots"), tm = md.querySelector("small"), au = md.querySelector("audio");
+    if (!pb || !rg || !tm) return;
+    var col = el("div", "acol"), ml = el("div", "ameta"), av = el("div", "avw"), who = mine ? me : (peer && peer.isGroup ? people[m.sender] : peer);
+    ml.append(tm, s); col.append(rg, ml);
+    if (who) { var a = avatar(who, true); a.className = "av"; av.appendChild(a); }
+    var mc = el("i", "mic"); mc.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12z"/></svg>'; av.appendChild(mc);
+    while (md.firstChild) md.removeChild(md.firstChild);
+    md.classList.add("vn", mine ? "vme" : "vthem");
+    if (mine) md.append(av, pb, col); else md.append(pb, col, av);
+    if (au) md.appendChild(au);
+  }
   function drawRoom() {
     var box = $("msgs"), gone = getList("hidden"), stars = getList("star");
     var list = msgs.filter(function (m) { return gone.indexOf(m.id) < 0; });
-    var sig = JSON.stringify([peer.id, stars, list.map(function (m) { return [m.id, m.body.length, m.edited_at, m.deleted, !!m.read_at, !!m.delivered_at]; })]);
+    var sig = JSON.stringify([peer.id, stars, list.map(function (m) { return [m.id, m.body.length, m.edited_at, m.deleted, !!m.read_at, !!m.delivered_at, !!m.up]; })]);
     if (sig === drawnSig && box.children.length) return paintSel(); /* don't restart a playing voice note or video */
     drawnSig = sig; var top = box.scrollTop, last = ""; box.textContent = "";
     list.forEach(function (m) {
       var d = day(m.created_at); if (d !== last) { box.appendChild(el("div", "day", d)); last = d; }
       if (m.sys) { box.appendChild(el("div", "day", m.body)); return; }
-      var mine = m.sender === me.id, md = m.deleted ? null : mediaEl(m.body), row = el("div", "mrow" + (mine ? " me" : "")), b = el("div", "bub" + (mine ? " me" : "") + (m.deleted ? " gone" : ""));
+      var mine = m.sender === me.id, md = m.deleted ? null : mediaEl(m.body, mine), row = el("div", "mrow" + (mine ? " me" : "")), b = el("div", "bub" + (mine ? " me" : "") + (m.deleted ? " gone" : ""));
       row.dataset.id = m.id; b.tabIndex = 0;
-      if (md && md.tagName === "IMG" && !md.classList.contains("gifimg")) b.classList.add("mo", "pho");
+      if (md && ((md.tagName === "IMG" && !md.classList.contains("gifimg")) || (md.classList && md.classList.contains("mw")))) b.classList.add("mo", "pho");
       else if (md && md.classList && md.classList.contains("aplayer")) b.classList.add("mo");
       if (peer.isGroup && !mine && !m.deleted) b.appendChild(el("b", "gname", gName(m.sender)));
       if (m.forwarded && !m.deleted) b.appendChild(el("em", "fwd", "↪ Forwarded"));
@@ -4141,8 +4398,24 @@ $("storyFile").addEventListener("change", function () {
       }
       if (md) b.appendChild(md); else b.appendChild(el("span", null, m.deleted ? "This message was deleted" : m.body));
       var s = el("small", null, (stars.indexOf(m.id) >= 0 ? "★ " : "") + (m.edited_at && !m.deleted ? "edited · " : "") + clock(m.created_at));
-      if (mine && !m.deleted) { var k = el("span", "tick" + (m.read_at ? " read" : "") + (m.gseen ? " gseen" : "") + (!m.read_at && m.delivered_at ? " dlvd" : ""), ""); tickFill(k, !!(m.read_at || m.delivered_at)); k.title = m.read_at ? "Read" : m.delivered_at ? "Delivered" : "Sent"; s.appendChild(k); }
-      b.appendChild(s); row.appendChild(b); gestures(row, m.id); box.appendChild(row);
+      if (mine && m.pending) { s.appendChild(pendClockEl()); }
+      else if (mine && !m.deleted) { var k = el("span", "tick" + (m.read_at ? " read" : "") + (m.gseen ? " gseen" : "") + (!m.read_at && m.delivered_at ? " dlvd" : ""), ""); tickFill(k, !!(m.read_at || m.delivered_at)); k.title = m.read_at ? "Read" : m.delivered_at ? "Delivered" : "Sent"; s.appendChild(k); }
+      b.appendChild(s); if (m.pending && md) {
+        var pk = parse(m.body).kind;
+        if (pk === "photo" || pk === "video") {
+          b.classList.add("hasup"); var ur = el("button", m.up ? "upring" : "uprt", m.up ? "✕" : "⬆ Retry"); ur.type = "button"; ur.setAttribute("aria-label", m.up ? "Cancel" : "Retry");
+          ur.onclick = function (e) { e.stopPropagation(); if (m.up) cancelOut(m.id); else retryOut(m.id); }; b.appendChild(ur);
+        } else if (md.classList && md.classList.contains("aplayer")) {
+          md.classList.add("pendv"); var pbn = md.querySelector("button"), au = md.querySelector("audio"), rgn = md.querySelector("input"), tmn = md.querySelector("small");
+          if (au) au.__pend = true;
+          pbn.textContent = m.up ? "✕" : "⬆"; if (m.up) pbn.classList.add("ring");
+          pbn.onclick = function (e) { e.stopPropagation(); if (m.up) cancelOut(m.id); else retryOut(m.id); };
+          if (rgn) rgn.replaceWith(el("div", "pdots"));
+          if (tmn && m.up && m.bsize) tmn.textContent = sizeTxt(m.bsize);
+        }
+      }
+      if (md && !m.deleted && md.classList && md.classList.contains("aplayer")) voiceWrap(md, s, m, mine);
+      row.appendChild(b); if (!m.pending) gestures(row, m.id); box.appendChild(row);
     });
     if (!list.length) box.appendChild(empty("👋", "Start the conversation", (peer.isGroup ? "Messages here are visible to everyone in the group." : "Messages you send here are only visible to the two of you in the app.")));
     box.scrollTop = top; paintSel();
@@ -4208,7 +4481,7 @@ $("storyFile").addEventListener("change", function () {
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { toast("Copied."); }, old); else old();
   }
   function fileFor(m) { return blobOf(m.body).then(function (f) { if (!f) return null; var ext = (f.type.split("/")[1] || "bin").split(";")[0]; return new File([f], "AK_Chaty_" + m.id + "." + ext, { type: f.type }); }); }
-  function save(m) { fileFor(m).then(function (f) { if (!f) return toast("File not found."); var a = el("a"); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); }); }
+  function save(m) { fileFor(m).then(function (f) { if (!f) return warn("File not found."); var a = el("a"); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); }); }
   /* share to other apps on the phone, with a copy or download fallback */
   function share(l) {
     var media = l.filter(function (m) { return parse(m.body).kind !== "text"; }), text = l.filter(function (m) { return parse(m.body).kind === "text"; }).map(function (m) { return m.body; }).join("\n");
@@ -4241,7 +4514,7 @@ $("storyFile").addEventListener("change", function () {
     Object.keys(ids).forEach(function (i) { var p = ids[i], w = el("label", "item"), c = el("input"), n = el("div", "info"); c.type = "checkbox"; c.value = i; c.style.cssText = "width:20px;height:20px"; n.append(el("b", null, nm(p)), el("small", null, "@" + p.username)); w.append(avatar(p), n, c); box.appendChild(w); });
     $("fwdGo").disabled = false;
     $("fwdGo").onclick = function () {
-      var to = [].map.call(box.querySelectorAll("input:checked"), function (c) { return c.value; }); if (!to.length) return toast("Choose at least one person.");
+      var to = [].map.call(box.querySelectorAll("input:checked"), function (c) { return c.value; }); if (!to.length) return warn("Choose at least one person.");
       $("fwdGo").disabled = true;
       var job = Promise.resolve();
       to.forEach(function (t) { l.forEach(function (m) { job = job.then(function () { return msgIns({ recipient: t, body: m.body, forwarded: true }).then(must); }); }); });
@@ -4261,22 +4534,25 @@ $("storyFile").addEventListener("change", function () {
     to = to || (peer && peer.id); if (!to) return Promise.resolve();
     if (quoted === undefined) { quoted = replyTo; stopReply(); }
     var row = { recipient: to, body: body }; if (quoted) row.reply_to = quoted;
-    return msgIns(row).then(function (r) { must(r); return peer && peer.id === to ? loadRoom(true) : null; }).then(loadChats).then(drawChats).catch(oopsW);
+    return msgIns(row).then(function (r) { must(r); if (r.queued) { showPending(to); return "q"; } return peer && peer.id === to ? loadRoom(true) : null; })
+      .then(function (x) { if (x === "q") return; return loadChats().then(drawChats); }).catch(oopsW);
   }
   function sendMedia(kind, blob, secs, to, quoted) {
-    if (blob.size > 30 * 1024 * 1024) return toast("That file is larger than 30 MB.");
-    if (isLive()) {
-      toast(kind === "voice" ? "Sending voice note…" : "Sending video…");
-      return chatUpload(blob, extOf(blob, kind === "voice" ? "webm" : "mp4")).then(function (url) { return sendRaw("\u0001u|" + kind + "|" + (secs || 0) + "|" + url, to, quoted); }).catch(function (e) { toast(nice(e)); });
+    if (blob.size > 30 * 1024 * 1024) return warn("That file is larger than 30 MB.");
+    if (!PREVIEW && sb) {
+      
+      return sendUp(kind, blob, secs, to, quoted, extOf(blob, kind === "voice" ? "webm" : "mp4"), null).catch(function (e) { warn(nice(e)); });
     }
     var key = "k" + Date.now() + Math.random().toString(36).slice(2, 7);
     mstore.put(key, blob).then(function (kept) { if (!kept) toast("This browser may lose that file when closed."); sendRaw("\u0001m|" + kind + "|" + (secs || 0) + "|" + key, to, quoted); });
   }
   function takeFile(inp, forced) {
-    var f = inp.files && inp.files[0]; if (!f || !peer) { inp.value = ""; return; }
-    if (!forced && /^image\//.test(f.type)) return pickImg(inp);
-    var kind = forced || (/^video\//.test(f.type) ? "video" : /^audio\//.test(f.type) ? "voice" : ""); inp.value = "";
-    if (!kind) return toast("Choose a photo or video."); sendMedia(kind, f, 0);
+    var fl = inp.files ? [].slice.call(inp.files) : []; inp.value = ""; if (!fl.length || !peer) return;
+    fl.forEach(function (f) {
+      if (!forced && /^image\//.test(f.type)) return pickImgFile(f);
+      var kind = forced || (/^video\//.test(f.type) ? "video" : /^audio\//.test(f.type) ? "voice" : "");
+      if (!kind) return toast("Choose a photo or video."); sendMedia(kind, f, 0);
+    });
   }
 
   /* ----- video message recorder; falls back to the phone's own camera ----- */
