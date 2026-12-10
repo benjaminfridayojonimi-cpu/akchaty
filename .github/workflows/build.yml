@@ -20,9 +20,16 @@ jobs:
           cp AK_Chaty_supabase.html www/index.html
           cat > www/native-patch.js <<'EOF'
           (function () {
-            var C = window.Capacitor;
-            if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
-            var P = C.Plugins || {};
+            var C = window.Capacitor, P = (C && C.Plugins) || {};
+            var native = !!(C && C.isNativePlatform && C.isNativePlatform());
+            try {
+              var b = document.createElement("div");
+              b.textContent = "Build ${{ github.run_number }} | native: " + (native ? "yes" : "no") + " | plugins: " + Object.keys(P).join(",");
+              b.style.cssText = "position:fixed;left:8px;right:8px;bottom:90px;z-index:99999;background:#000c;color:#fff;font:12px sans-serif;padding:8px;border-radius:8px;text-align:center;word-break:break-all";
+              document.body.appendChild(b);
+              setTimeout(function () { b.remove(); }, 8000);
+            } catch (e) {}
+            if (!native) return;
             try {
               if (P.StatusBar) {
                 P.StatusBar.setOverlaysWebView({ overlay: false });
@@ -71,7 +78,9 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+      - name: Name the APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk AK-Chaty-build-${{ github.run_number }}.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: AK-Chaty-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: AK-Chaty-build-${{ github.run_number }}
+          path: AK-Chaty-build-${{ github.run_number }}.apk
