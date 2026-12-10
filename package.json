@@ -1,0 +1,16 @@
+{
+  "name": "ak-chaty",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AK Chaty Android app (Capacitor)",
+  "scripts": {
+    "add:android": "cap add android",
+    "sync": "cap sync android",
+    "open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  }
+}
