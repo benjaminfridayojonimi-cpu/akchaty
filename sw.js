@@ -64,25 +64,41 @@ self.addEventListener("fetch", function (e) {
   }
 });
 
-/* ---------- push notifications (message alerts when the app is closed) ---------- */
+/* ---------- push notifications (message alerts when the app is closed, with quick reply) ---------- */
 self.addEventListener("push", function (e) {
   var d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data ? e.data.text() : "" }; }
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
     for (var i = 0; i < list.length; i++) { if (list[i].visibilityState === "visible") return; }
-    return self.registration.showNotification(d.title || "AKchaty", {
+    var opts = {
       body: d.body || "New message",
-      icon: "icon-192.png",
+      icon: d.icon || "icon-192.png",
       badge: "icon-192.png",
       tag: d.tag || "akchaty",
       renotify: true,
-      data: { url: d.url || "AK_Chaty_supabase.html" }
-    });
+      data: { url: d.url || "AK_Chaty_supabase.html", reply: d.reply || null, icon: d.icon || "icon-192.png" }
+    };
+    if (d.reply) opts.actions = [{ action: "reply", type: "text", title: "Reply", placeholder: "Type a reply…" }];
+    return self.registration.showNotification(d.title || "AKchaty", opts);
   }));
 });
 self.addEventListener("notificationclick", function (e) {
-  e.notification.close();
-  var url = (e.notification.data && e.notification.data.url) || "AK_Chaty_supabase.html";
+  var n = e.notification, data = n.data || {}, url = data.url || "AK_Chaty_supabase.html";
+  if (e.action === "reply" && e.reply && data.reply && data.reply.url) {
+    var text = String(e.reply).trim();
+    e.waitUntil(fetch(data.reply.url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": data.reply.key, "Authorization": "Bearer " + data.reply.key },
+      body: JSON.stringify({ token: data.reply.token, text: text })
+    }).then(function (r) { if (!r.ok) throw new Error("fail"); return true; }).catch(function () { return false; }).then(function (ok) {
+      return self.registration.showNotification(n.title, {
+        body: ok ? "You: " + text : "Reply not sent. Tap to open the chat.",
+        icon: data.icon, badge: "icon-192.png", tag: n.tag, renotify: false, silent: true, data: data
+      });
+    }));
+    return;
+  }
+  n.close();
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
     for (var i = 0; i < list.length; i++) { if ("focus" in list[i]) return list[i].focus(); }
     return self.clients.openWindow(url);

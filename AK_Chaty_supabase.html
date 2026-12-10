@@ -792,6 +792,11 @@ html:not(#_a):not(#_b) .tick .o{display:none!important}
 html[data-theme=dark] #main .scroll.contacts-chat-wallpaper{background-color:#0b141a!important;background-image:var(--doodle-slate)!important;background-size:150px!important;background-repeat:repeat!important;background-position:top left!important}
 html[data-theme=light] #main .scroll.contacts-chat-wallpaper{background-color:#fff!important;background-image:var(--doodle-slate)!important;background-size:150px!important;background-repeat:repeat!important;background-position:top left!important}
 
+html body .tbub{padding:7px 12px!important;border-width:1px!important;border-radius:16px 16px 16px 4px!important;margin:0 0 6px 12px!important}
+html body .tlab{font-size:12px!important;font-weight:600!important;margin:0 0 2px!important}
+html body .tdots{height:12px!important;gap:5px!important;margin-top:1px!important}
+html body .tdots i{width:6px!important;height:6px!important}
+#msgs,#srMsgs{overflow-x:hidden!important}
 #lockScr{position:fixed;inset:0;z-index:2147483000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:#e9edef}
 #lockScr[hidden]{display:none!important}
 #lockScr img{width:min(46vw,190px);height:auto}
@@ -1245,7 +1250,7 @@ html:not(#_a):not(#_b):not(#_c) body .pendclk svg{width:8px!important;height:8px
 <div id="netbar" role="status" hidden></div>
 </div>
 
-<div id="lockScr" hidden><img id="lockLogo" alt=""><h2>AKchaty is locked</h2><p id="lockMsg">Use your fingerprint to open the app.</p><button id="lockGo" type="button">🔒 Unlock</button><button id="lockOut" class="alt" type="button">Log out instead</button></div>
+<div id="lockScr" hidden><img id="lockLogo" alt=""><h2>Unlock to use AKchaty</h2><p id="lockMsg">Use your fingerprint or screen lock.</p><button id="lockGo" type="button">🔒 Unlock</button><button id="lockOut" class="alt" type="button">Log out instead</button></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
 <script>
 /* ===== CONNECT YOUR BACKEND: paste your two values between the quotes ===== */
@@ -3571,7 +3576,7 @@ $("storyFile").addEventListener("change", function () {
   function rnd(n) { var a = new Uint8Array(n); crypto.getRandomValues(a); return a; }
   function lockOK() { return !!(window.PublicKeyCredential && navigator.credentials && window.isSecureContext); }
   function lockCreate() {
-    return navigator.credentials.create({ publicKey: { rp: { name: "AK Chaty" }, user: { id: rnd(16), name: me.username || me.id, displayName: nm(me) }, challenge: rnd(32), pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }], authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" }, timeout: 60000, attestation: "none" } })
+    return navigator.credentials.create({ publicKey: { rp: { name: "AKchaty" }, user: { id: rnd(16), name: "AKchaty", displayName: "AKchaty" }, challenge: rnd(32), pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }], authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" }, timeout: 60000, attestation: "none" } })
       .then(function (c) { localStorage.setItem(lockKey(), b64u(c.rawId)); });
   }
   function lockAsk() {
@@ -3581,7 +3586,7 @@ $("storyFile").addEventListener("change", function () {
   function lockShow() {
     var o = $("lockScr"); if (!o) return;
     if (!lockedNow || !lockOn()) { o.hidden = true; return; }
-    $("lockLogo").src = $("mark").src; $("lockMsg").textContent = "Use your fingerprint to open the app."; o.hidden = false;
+    $("lockLogo").src = $("mark").src; $("lockMsg").textContent = "Use your fingerprint or screen lock."; o.hidden = false;
     lockTry();
   }
   function lockTry() {
