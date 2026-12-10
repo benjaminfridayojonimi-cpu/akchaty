@@ -18,7 +18,40 @@ jobs:
         run: |
           mkdir -p www
           cp AK_Chaty_supabase.html www/index.html
+          cat > www/native-patch.js <<'EOF'
+          (function () {
+            var C = window.Capacitor;
+            if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
+            var P = C.Plugins || {};
+            try {
+              if (P.StatusBar) {
+                P.StatusBar.setOverlaysWebView({ overlay: false });
+                P.StatusBar.setBackgroundColor({ color: "#1e7f55" });
+                P.StatusBar.setStyle({ style: "DARK" });
+              }
+            } catch (e) {}
+            var depth = 0, op = history.pushState.bind(history);
+            history.pushState = function () { depth++; return op.apply(history, arguments); };
+            window.addEventListener("popstate", function () { if (depth > 0) depth--; });
+            try {
+              if (P.App) {
+                P.App.addListener("backButton", function () {
+                  if (depth > 0) history.back(); else P.App.minimizeApp();
+                });
+              }
+            } catch (e) {}
+          })();
+          EOF
+          python3 - <<'EOF'
+          p = "www/index.html"
+          s = open(p, encoding="utf-8").read()
+          add = '<style>#app{zoom:1.2;height:calc(100vh/1.2);height:calc(100dvh/1.2)}nav button{font-size:11px!important}</style><script src="native-patch.js"></script>'
+          i = s.rfind("</body>")
+          s = s[:i] + add + s[i:]
+          open(p, "w", encoding="utf-8").write(s)
+          EOF
       - run: npm install
+      - run: npm install @capacitor/app@^7.0.0 @capacitor/status-bar@^7.0.0
       - run: npx cap add android
       - run: npx cap sync android
       - name: Set app icon
