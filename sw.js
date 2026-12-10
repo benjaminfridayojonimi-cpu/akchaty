@@ -76,7 +76,7 @@ self.addEventListener("push", function (e) {
       badge: "icon-192.png",
       tag: d.tag || "akchaty",
       renotify: true,
-      data: { url: d.url || "AK_Chaty_supabase.html", reply: d.reply || null, icon: d.icon || "icon-192.png" }
+      data: { url: d.url || "AK_Chaty_supabase.html", chat: d.chat || null, reply: d.reply || null, icon: d.icon || "icon-192.png" }
     };
     if (d.reply) opts.actions = [{ action: "reply", type: "text", title: "Reply", placeholder: "Type a reply…" }];
     return self.registration.showNotification(d.title || "AKchaty", opts);
@@ -99,8 +99,11 @@ self.addEventListener("notificationclick", function (e) {
     return;
   }
   n.close();
+  var chat = data.chat;
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
-    for (var i = 0; i < list.length; i++) { if ("focus" in list[i]) return list[i].focus(); }
-    return self.clients.openWindow(url);
+    for (var i = 0; i < list.length; i++) {
+      if ("focus" in list[i]) { if (chat) list[i].postMessage({ type: "open-chat", id: chat }); return list[i].focus(); }
+    }
+    return self.clients.openWindow(url + (chat ? "?chat=" + encodeURIComponent(chat) : ""));
   }));
 });
