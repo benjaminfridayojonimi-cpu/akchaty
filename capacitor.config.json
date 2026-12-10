@@ -1,0 +1,8 @@
+{
+  "appId": "com.akchaty.app",
+  "appName": "AK Chaty",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
