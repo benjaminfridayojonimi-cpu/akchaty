@@ -78,14 +78,14 @@ self.addEventListener("push", function (e) {
       renotify: true,
       data: { url: d.url || "AK_Chaty_supabase.html", chat: d.chat || null, reply: d.reply || null, icon: d.icon || "icon-192.png" }
     };
-    if (d.reply) opts.actions = [{ action: "reply", type: "text", title: "Reply", placeholder: "Type a reply…" }];
+    if (d.reply) opts.actions = [{ action: "q1", title: "👍" }, { action: "q2", title: "OK" }];
     return self.registration.showNotification(d.title || "AKchaty", opts);
   }));
 });
 self.addEventListener("notificationclick", function (e) {
   var n = e.notification, data = n.data || {}, url = data.url || "AK_Chaty_supabase.html";
-  if (e.action === "reply" && e.reply && data.reply && data.reply.url) {
-    var text = String(e.reply).trim();
+  var text = e.action === "q1" ? "👍" : e.action === "q2" ? "OK" : (e.action === "reply" && e.reply ? String(e.reply).trim() : "");
+  if (text && data.reply && data.reply.url) {
     e.waitUntil(fetch(data.reply.url, {
       method: "POST",
       headers: { "Content-Type": "application/json", "apikey": data.reply.key, "Authorization": "Bearer " + data.reply.key },
