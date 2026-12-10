@@ -73,7 +73,7 @@ self.addEventListener("push", function (e) {
     var opts = {
       body: d.body || "New message",
       icon: d.icon || "icon-192.png",
-      badge: "icon-192.png",
+      badge: "badge-96.png",
       tag: d.tag || "akchaty",
       renotify: true,
       data: { url: d.url || "AK_Chaty_supabase.html", chat: d.chat || null, reply: d.reply || null, icon: d.icon || "icon-192.png" }
@@ -93,7 +93,7 @@ self.addEventListener("notificationclick", function (e) {
     }).then(function (r) { if (!r.ok) throw new Error("fail"); return true; }).catch(function () { return false; }).then(function (ok) {
       return self.registration.showNotification(n.title, {
         body: ok ? "You: " + text : "Reply not sent. Tap to open the chat.",
-        icon: data.icon, badge: "icon-192.png", tag: n.tag, renotify: false, silent: true, data: data
+        icon: data.icon, badge: "badge-96.png", tag: n.tag, renotify: false, silent: true, data: data
       });
     }));
     return;
