@@ -22,13 +22,6 @@ jobs:
           (function () {
             var C = window.Capacitor, P = (C && C.Plugins) || {};
             var native = !!(C && C.isNativePlatform && C.isNativePlatform());
-            try {
-              var b = document.createElement("div");
-              b.textContent = "Build ${{ github.run_number }} | native: " + (native ? "yes" : "no") + " | plugins: " + Object.keys(P).join(",");
-              b.style.cssText = "position:fixed;left:8px;right:8px;bottom:90px;z-index:99999;background:#000c;color:#fff;font:12px sans-serif;padding:8px;border-radius:8px;text-align:center;word-break:break-all";
-              document.body.appendChild(b);
-              setTimeout(function () { b.remove(); }, 8000);
-            } catch (e) {}
             if (!native) return;
             try {
               if (P.StatusBar) {
@@ -52,7 +45,8 @@ jobs:
           python3 - <<'EOF'
           p = "www/index.html"
           s = open(p, encoding="utf-8").read()
-          add = '<style>#app{zoom:1.2;height:calc(100vh/1.2);height:calc(100dvh/1.2)}nav button{font-size:11px!important}</style><script src="native-patch.js"></script>'
+          s = s.replace("env(safe-area-inset-top,0px)", "0px").replace("env(safe-area-inset-top)", "0px")
+          add = '<style>#app{zoom:1.1;height:calc(100vh/1.1);height:calc(100dvh/1.1)}header{padding-top:10px!important;padding-bottom:10px!important}.dlv header{padding-top:10px!important}body:has(#main:not([hidden])) header{border-radius:0 0 22px 22px!important}nav button,nav button[aria-selected=true],html[data-theme] nav button[aria-selected=true]{color:#fff!important;font-size:12px!important}nav button span svg,nav button[aria-selected=true] span svg{color:#fff!important;stroke:#fff!important}#msgs .bub{font-size:15px!important}#msgs .bub small{font-size:10px!important}</style><script src="native-patch.js"></script>'
           i = s.rfind("</body>")
           s = s[:i] + add + s[i:]
           open(p, "w", encoding="utf-8").write(s)
