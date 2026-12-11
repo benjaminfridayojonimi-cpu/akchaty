@@ -4832,7 +4832,7 @@ $("storyFile").addEventListener("change", function () {
       try {
         sb.auth.getSession().then(function (r) {
           var t = r && r.data && r.data.session && r.data.session.access_token; if (!t) return;
-          return fetch(SUPABASE_URL + "/functions/v1/notify-call", { method: "POST", headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + t, "Content-Type": "application/json" }, body: JSON.stringify({ to: id, video: !!v }) });
+          return fetch(SUPABASE_URL + "/functions/v1/notify-call-", { method: "POST", headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + t, "Content-Type": "application/json" }, body: JSON.stringify({ to: id, video: !!v }) });
         }).catch(function () {});
       } catch (e) {}
     }
