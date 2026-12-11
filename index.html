@@ -4828,7 +4828,15 @@ $("storyFile").addEventListener("change", function () {
       save([{ ids: ids, video: v, dir: "out", at: new Date().toISOString() }].concat(load())); screen();
       Promise.all([media(), loadIce()]).then(function () { ids.forEach(ring1); screen(); call.timer = setTimeout(function () { if (call && !call.since) end(null, "No answer"); }, 40000); }).catch(function () { end(null); alert("Please allow the microphone (and camera) to make calls."); });
     }
-    function ring1(id) { sig(id, "ring", { video: call.video, members: [me.id].concat(call.members) }); }
+    function pushCall(id, v) {
+      try {
+        sb.auth.getSession().then(function (r) {
+          var t = r && r.data && r.data.session && r.data.session.access_token; if (!t) return;
+          return fetch(SUPABASE_URL + "/functions/v1/notify-call", { method: "POST", headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + t, "Content-Type": "application/json" }, body: JSON.stringify({ to: id, video: !!v }) });
+        }).catch(function () {});
+      } catch (e) {}
+    }
+    function ring1(id) { sig(id, "ring", { video: call.video, members: [me.id].concat(call.members) }); pushCall(id, call.video); }
     function add(ids) {
       if (!call) return; ids = ids.filter(function (i) { return call.members.indexOf(i) < 0; }).slice(0, 5 - call.members.length);
       call.members = call.members.concat(ids); call.members.forEach(function (i) { sig(i, "members", { members: call.members }); }); ids.forEach(ring1); screen();
