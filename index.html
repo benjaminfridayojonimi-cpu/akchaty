@@ -4768,7 +4768,7 @@ $("storyFile").addEventListener("change", function () {
       if (o.ready) o.ch.send({ type: "broadcast", event: "s", payload: m }); else o.q.push(m);
     }
     function media() {
-      return navigator.mediaDevices.getUserMedia({ audio: true, video: call.video ? { facingMode: "user" } : false }).then(function (s) {
+      return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: call.video ? { facingMode: "user" } : false }).then(function (s) {
         if (!call) { s.getTracks().forEach(function (t) { t.stop(); }); throw new Error("ended"); } local = s;
       });
     }
@@ -4780,11 +4780,22 @@ $("storyFile").addEventListener("change", function () {
         .then(function (j) { if (j && Array.isArray(j.iceServers) && j.iceServers.length) { ICE = j.iceServers; iceAt = Date.now(); } })
         .catch(function () {});
     }
+    function dropAud(x) { try { if (x && x.aud) { x.aud.srcObject = null; x.aud.remove(); x.aud = null; } } catch (e) {} }
+    function playAud(x) {
+      try {
+        if (!x.aud) { x.aud = document.createElement("audio"); x.aud.autoplay = true; x.aud.playsInline = true; x.aud.style.display = "none"; document.body.appendChild(x.aud); x.aud.srcObject = x.stream; }
+        var pr = x.aud.play();
+        if (pr && pr.catch) pr.catch(function () {
+          var f = function () { try { x.aud.play().catch(function () {}); } catch (e) {} document.removeEventListener("click", f, true); document.removeEventListener("touchend", f, true); };
+          document.addEventListener("click", f, true); document.addEventListener("touchend", f, true);
+        });
+      } catch (e) {}
+    }
     function conn(id) {
-      var old = call.pcs[id]; if (old) old.pc.close();
+      var old = call.pcs[id]; if (old) { old.pc.close(); dropAud(old); }
       var pc = new RTCPeerConnection({ iceServers: ICE }), x = call.pcs[id] = { pc: pc, stream: new MediaStream(), ice: [], cam: false };
       pc.onicecandidate = function (e) { if (e.candidate) sig(id, "ice", { c: e.candidate.toJSON() }); };
-      pc.ontrack = function (e) { x.stream.addTrack(e.track); screen(); };
+      pc.ontrack = function (e) { x.stream.addTrack(e.track); playAud(x); screen(); };
       pc.onconnectionstatechange = function () { if (pc.connectionState === "connected") { clearTimeout(call && call.timer); if (call && !call.since) { call.since = Date.now(); screen(); } } else if (pc.connectionState === "failed") { call.note = "Could not connect on this network"; screen(); } };
       return x;
     }
@@ -4817,7 +4828,7 @@ $("storyFile").addEventListener("change", function () {
       else if (m.t === "cam" && x) { x.cam = m.cam; screen(); }
       else if (m.t === "members") { m.members.forEach(function (i) { if (i !== me.id && call.members.indexOf(i) < 0) call.members.push(i); }); need(call.members).then(screen, screen); }
       else if (m.t === "bye" || m.t === "no") {
-        if (x) { x.pc.close(); delete call.pcs[id]; } call.members = call.members.filter(function (i) { return i !== id; });
+        if (x) { x.pc.close(); dropAud(x); delete call.pcs[id]; } call.members = call.members.filter(function (i) { return i !== id; });
         if (!call.members.length || (call.incoming && id === call.from)) end(call.incoming ? "miss" : null, m.t === "no" ? "Busy or declined" : "Call ended"); else screen();
       }
     }
@@ -4849,7 +4860,7 @@ $("storyFile").addEventListener("change", function () {
       if (!call) return; ring(false); clearTimeout(call.timer); clearInterval(call.rt);
       var wasIn = !call.incoming;
       if (dir === "miss") save([{ ids: [call.from], video: call.video, dir: "miss", at: new Date().toISOString() }].concat(load()));
-      Object.keys(call.pcs).forEach(function (i) { call.pcs[i].pc.close(); });
+      Object.keys(call.pcs).forEach(function (i) { call.pcs[i].pc.close(); dropAud(call.pcs[i]); });
       if (local) local.getTracks().forEach(function (t) { t.stop(); }); local = null; call = null; selfBig = false; C.hidden = true; C.textContent = ""; picks = null; fq = fmsg = ""; found = [];
       if (wasIn && installed()) { view = "home"; chip = "All"; q = ""; if (P.hidden) { if (!(history.state && history.state.ak === "phone")) history.pushState({ ak: "phone" }, ""); P.hidden = false; } }
       draw(); if (msg) note(msg, 3000);
@@ -4860,7 +4871,7 @@ $("storyFile").addEventListener("change", function () {
       ringT = setInterval(function () { try { actx = actx || new AudioContext(); var o = actx.createOscillator(); o.connect(actx.destination); o.start(); o.stop(actx.currentTime + 0.4); if (navigator.vibrate) navigator.vibrate(500); } catch (e) {} }, 1500);
     }
     function tile(id, stream, show, mine) {
-      var t = el("div", mine ? "aktile akself " + (selfBig ? "akfull" : "akme") : "aktile"), v = el("video"); v.autoplay = v.playsInline = true; v.muted = mine; if (stream) v.srcObject = stream; if (!show) v.className = "off";
+      var t = el("div", mine ? "aktile akself " + (selfBig ? "akfull" : "akme") : "aktile"), v = el("video"); v.autoplay = v.playsInline = true; v.muted = true; if (stream) v.srcObject = stream; if (!show) v.className = "off";
       t.append(av(id), v, el("b", null, mine ? "You" : name(id))); return t;
     }
     function screen() {
