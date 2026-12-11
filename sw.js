@@ -1,6 +1,6 @@
 /* AK Chaty: lets the app open with no internet.
    The app page always loads the newest version first. The saved copy is used only when there is no internet or the network is slow. */
-var PAGES = "akchaty-pages-v2", LIBS = "akchaty-libs-v1", IMGS = "akchaty-imgs-v1";
+var PAGES = "akchaty-pages-v3", LIBS = "akchaty-libs-v1", IMGS = "akchaty-imgs-v1";
 
 self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
@@ -64,7 +64,8 @@ self.addEventListener("fetch", function (e) {
   }
 });
 
-/* ---------- push notifications (message alerts when the app is closed, with quick reply) ---------- */
+/* ---------- push notifications (message alerts and incoming calls when the app is closed) ---------- */
+var THUMB = "\uD83D\uDC4D";
 self.addEventListener("push", function (e) {
   var d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data ? e.data.text() : "" }; }
@@ -76,15 +77,23 @@ self.addEventListener("push", function (e) {
       badge: "badge-96.png",
       tag: d.tag || "akchaty",
       renotify: true,
-      data: { url: d.url || "AK_Chaty_supabase.html", chat: d.chat || null, reply: d.reply || null, icon: d.icon || "icon-192.png" }
+      data: { url: d.url || "AK_Chaty_supabase.html", chat: d.chat || null, reply: d.reply || null, icon: d.icon || "icon-192.png", call: !!d.call }
     };
-    if (d.reply) opts.actions = [{ action: "q1", title: "👍" }, { action: "q2", title: "OK" }];
+    if (d.call) {
+      opts.body = "AK Phone \u2022 " + (d.body || "Incoming call");
+      opts.requireInteraction = true;
+      opts.vibrate = [400, 200, 400, 200, 400, 200, 400];
+      opts.actions = [{ action: "answer", title: "Answer" }, { action: "decline", title: "Decline" }];
+    } else if (d.reply) {
+      opts.actions = [{ action: "q1", title: THUMB }, { action: "q2", title: "OK" }];
+    }
     return self.registration.showNotification(d.title || "AKchaty", opts);
   }));
 });
 self.addEventListener("notificationclick", function (e) {
   var n = e.notification, data = n.data || {}, url = data.url || "AK_Chaty_supabase.html";
-  var text = e.action === "q1" ? "👍" : e.action === "q2" ? "OK" : (e.action === "reply" && e.reply ? String(e.reply).trim() : "");
+  if (data.call && e.action === "decline") { n.close(); return; }
+  var text = e.action === "q1" ? THUMB : e.action === "q2" ? "OK" : (e.action === "reply" && e.reply ? String(e.reply).trim() : "");
   if (text && data.reply && data.reply.url) {
     e.waitUntil(fetch(data.reply.url, {
       method: "POST",

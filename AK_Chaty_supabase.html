@@ -4826,7 +4826,7 @@ $("storyFile").addEventListener("change", function () {
       if (!navigator.mediaDevices || !window.RTCPeerConnection) return alert("This browser cannot make calls.");
       ids = ids.slice(0, 5); call = { id: String(Date.now()) + Math.random().toString(36).slice(2), video: v, members: ids.slice(), pcs: {} };
       save([{ ids: ids, video: v, dir: "out", at: new Date().toISOString() }].concat(load())); screen();
-      Promise.all([media(), loadIce()]).then(function () { ids.forEach(ring1); screen(); call.timer = setTimeout(function () { if (call && !call.since) end(null, "No answer"); }, 40000); }).catch(function () { end(null); alert("Please allow the microphone (and camera) to make calls."); });
+      Promise.all([media(), loadIce()]).then(function () { ids.forEach(ring1); call.rt = setInterval(function () { if (!call || call.incoming || call.since) return; call.members.forEach(function (i) { if (!call.pcs[i]) sig(i, "ring", { video: call.video, members: [me.id].concat(call.members) }); }); }, 4000); screen(); call.timer = setTimeout(function () { if (call && !call.since) end(null, "No answer"); }, 40000); }).catch(function () { end(null); alert("Please allow the microphone (and camera) to make calls."); });
     }
     function pushCall(id, v) {
       try {
@@ -4846,7 +4846,7 @@ $("storyFile").addEventListener("change", function () {
       Promise.all([media(), loadIce()]).then(function () { call.incoming = false; save([{ ids: call.members, video: call.video, dir: "in", at: new Date().toISOString() }].concat(load())); call.members.forEach(function (i) { sig(i, "join"); }); screen(); }).catch(function () { end("miss"); alert("Please allow the microphone (and camera)."); });
     }
     function end(dir, msg) {
-      if (!call) return; ring(false); clearTimeout(call.timer);
+      if (!call) return; ring(false); clearTimeout(call.timer); clearInterval(call.rt);
       var wasIn = !call.incoming;
       if (dir === "miss") save([{ ids: [call.from], video: call.video, dir: "miss", at: new Date().toISOString() }].concat(load()));
       Object.keys(call.pcs).forEach(function (i) { call.pcs[i].pc.close(); });
