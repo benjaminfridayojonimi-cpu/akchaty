@@ -4772,9 +4772,17 @@ $("storyFile").addEventListener("change", function () {
         if (!call) { s.getTracks().forEach(function (t) { t.stop(); }); throw new Error("ended"); } local = s;
       });
     }
+    var ICE = [{ urls: "stun:stun.l.google.com:19302" }], iceAt = 0;
+    function loadIce() {
+      if (Date.now() - iceAt < 3600000 || !SUPABASE_URL) return Promise.resolve();
+      return fetch(SUPABASE_URL + "/functions/v1/turn-credentials", { method: "POST", headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" }, body: "{}" })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (j && Array.isArray(j.iceServers) && j.iceServers.length) { ICE = j.iceServers; iceAt = Date.now(); } })
+        .catch(function () {});
+    }
     function conn(id) {
       var old = call.pcs[id]; if (old) old.pc.close();
-      var pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] }), x = call.pcs[id] = { pc: pc, stream: new MediaStream(), ice: [], cam: false };
+      var pc = new RTCPeerConnection({ iceServers: ICE }), x = call.pcs[id] = { pc: pc, stream: new MediaStream(), ice: [], cam: false };
       pc.onicecandidate = function (e) { if (e.candidate) sig(id, "ice", { c: e.candidate.toJSON() }); };
       pc.ontrack = function (e) { x.stream.addTrack(e.track); screen(); };
       pc.onconnectionstatechange = function () { if (pc.connectionState === "connected") { clearTimeout(call && call.timer); if (call && !call.since) { call.since = Date.now(); screen(); } } else if (pc.connectionState === "failed") { call.note = "Could not connect on this network"; screen(); } };
@@ -4791,7 +4799,7 @@ $("storyFile").addEventListener("change", function () {
       if (m.t === "ring") {
         if (call) return call.id === m.call ? 0 : sig(id, "no", { call: m.call });
         call = { id: m.call, video: m.video, members: m.members.filter(function (i) { return i !== me.id; }), from: id, incoming: true, pcs: {} };
-        need(call.members).then(screen, screen); screen(); ring(true); call.timer = setTimeout(function () { end("miss"); }, 40000); return;
+        loadIce(); need(call.members).then(screen, screen); screen(); ring(true); call.timer = setTimeout(function () { end("miss"); }, 40000); return;
       }
       if (!call || m.call !== call.id) return;
       var x = call.pcs[id];
@@ -4818,7 +4826,7 @@ $("storyFile").addEventListener("change", function () {
       if (!navigator.mediaDevices || !window.RTCPeerConnection) return alert("This browser cannot make calls.");
       ids = ids.slice(0, 5); call = { id: String(Date.now()) + Math.random().toString(36).slice(2), video: v, members: ids.slice(), pcs: {} };
       save([{ ids: ids, video: v, dir: "out", at: new Date().toISOString() }].concat(load())); screen();
-      media().then(function () { ids.forEach(ring1); screen(); call.timer = setTimeout(function () { if (call && !call.since) end(null, "No answer"); }, 40000); }).catch(function () { end(null); alert("Please allow the microphone (and camera) to make calls."); });
+      Promise.all([media(), loadIce()]).then(function () { ids.forEach(ring1); screen(); call.timer = setTimeout(function () { if (call && !call.since) end(null, "No answer"); }, 40000); }).catch(function () { end(null); alert("Please allow the microphone (and camera) to make calls."); });
     }
     function ring1(id) { sig(id, "ring", { video: call.video, members: [me.id].concat(call.members) }); }
     function add(ids) {
@@ -4827,7 +4835,7 @@ $("storyFile").addEventListener("change", function () {
     }
     function accept() {
       ring(false); clearTimeout(call.timer);
-      media().then(function () { call.incoming = false; save([{ ids: call.members, video: call.video, dir: "in", at: new Date().toISOString() }].concat(load())); call.members.forEach(function (i) { sig(i, "join"); }); screen(); }).catch(function () { end("miss"); alert("Please allow the microphone (and camera)."); });
+      Promise.all([media(), loadIce()]).then(function () { call.incoming = false; save([{ ids: call.members, video: call.video, dir: "in", at: new Date().toISOString() }].concat(load())); call.members.forEach(function (i) { sig(i, "join"); }); screen(); }).catch(function () { end("miss"); alert("Please allow the microphone (and camera)."); });
     }
     function end(dir, msg) {
       if (!call) return; ring(false); clearTimeout(call.timer);
