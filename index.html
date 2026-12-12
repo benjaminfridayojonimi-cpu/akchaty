@@ -4794,6 +4794,15 @@ $("storyFile").addEventListener("change", function () {
     function conn(id) {
       var old = call.pcs[id]; if (old) { old.pc.close(); dropAud(old); }
       var pc = new RTCPeerConnection({ iceServers: ICE }), x = call.pcs[id] = { pc: pc, stream: new MediaStream(), ice: [], cam: false };
+      x.dt = setInterval(function () {
+        if (!call || call.pcs[id] !== x) { clearInterval(x.dt); return; }
+        pc.getStats().then(function (r) {
+          var o = 0, n = 0; r.forEach(function (s) { if (s.type === "outbound-rtp" && s.kind === "audio") o = s.bytesSent; if (s.type === "inbound-rtp" && s.kind === "audio") n = s.bytesReceived; });
+          var d = document.getElementById("akdbg");
+          if (!d) { d = document.createElement("div"); d.id = "akdbg"; d.style.cssText = "position:fixed;top:0;left:0;z-index:99999;font:11px monospace;background:#000;color:#0f0;padding:2px 5px;pointer-events:none"; document.body.appendChild(d); }
+          d.textContent = "sent " + Math.round(o / 1000) + "KB | got " + Math.round(n / 1000) + "KB | " + pc.connectionState + " | audio " + (x.aud ? (x.aud.paused ? "PAUSED" : "playing") : "none");
+        }).catch(function () {});
+      }, 2000);
       pc.onicecandidate = function (e) { if (e.candidate) sig(id, "ice", { c: e.candidate.toJSON() }); };
       pc.ontrack = function (e) { x.stream.addTrack(e.track); playAud(x); screen(); };
       pc.onconnectionstatechange = function () { if (pc.connectionState === "connected") { clearTimeout(call && call.timer); if (call && !call.since) { call.since = Date.now(); screen(); } } else if (pc.connectionState === "failed") { call.note = "Could not connect on this network"; screen(); } };
@@ -4858,9 +4867,9 @@ $("storyFile").addEventListener("change", function () {
     }
     function end(dir, msg) {
       if (!call) return; ring(false); clearTimeout(call.timer); clearInterval(call.rt);
-      var wasIn = !call.incoming;
+      var wasIn = !call.incoming; var dbgEl = document.getElementById("akdbg"); if (dbgEl) dbgEl.remove();
       if (dir === "miss") save([{ ids: [call.from], video: call.video, dir: "miss", at: new Date().toISOString() }].concat(load()));
-      Object.keys(call.pcs).forEach(function (i) { call.pcs[i].pc.close(); dropAud(call.pcs[i]); });
+      Object.keys(call.pcs).forEach(function (i) { call.pcs[i].pc.close(); dropAud(call.pcs[i]); clearInterval(call.pcs[i].dt); });
       if (local) local.getTracks().forEach(function (t) { t.stop(); }); local = null; call = null; selfBig = false; C.hidden = true; C.textContent = ""; picks = null; fq = fmsg = ""; found = [];
       if (wasIn && installed()) { view = "home"; chip = "All"; q = ""; if (P.hidden) { if (!(history.state && history.state.ak === "phone")) history.pushState({ ak: "phone" }, ""); P.hidden = false; } }
       draw(); if (msg) note(msg, 3000);
