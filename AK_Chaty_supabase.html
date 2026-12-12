@@ -4653,7 +4653,7 @@ $("storyFile").addEventListener("change", function () {
     }
     function install() {
       P.textContent = ""; var box = el("div", "aklist"); box.style.textAlign = "center";
-      var b = btn("chip on", "Add AK Phone to my home screen", function () { window.open("phone/", "_blank"); });
+      var b = btn("chip on", "Add AK Phone to my home screen", function () { akOpenPhoneInstall(); });
       var here = btn("chip", "Use it inside AK Chaty", function () { try { localStorage.setItem(key("in"), "1"); } catch (e) {} draw(); });
       var h = el("h1", null, "📞 AK Phone"); h.style.marginTop = "18vh";
       box.append(h, el("p", null, "Voice and video calls with your AK Chaty contacts. It needs your microphone, and your camera for video."), b, el("p"), here);
@@ -4736,7 +4736,7 @@ $("storyFile").addEventListener("change", function () {
       if (!PHONE_APP) top.append(btn("go", "←", function () { history.back(); }));
       top.append(s, btn("go", "⋮", function () {
         box.textContent = "";
-        if (!PHONE_APP) box.append(btn("akitem", "📲 Add to home screen", function () { window.open("phone/", "_blank"); }));
+        if (!PHONE_APP) box.append(btn("akitem", "📲 Add to home screen", function () { akOpenPhoneInstall(); }));
         box.append(btn("akitem", "🗑️ Clear call history", function () { save([]); draw(); }), btn("akitem", "Uninstall AK Phone", function () { try { localStorage.removeItem(key("in")); } catch (e) {} draw(); }));
       }));
       var sw = el("div", "akrow"); sw.style.justifyContent = "center";
@@ -6102,6 +6102,10 @@ $("storyFile").addEventListener("change", function () {
     sb.auth.onAuthStateChange(function (ev) { if (ev === "SIGNED_OUT" && me) setTimeout(function () { if (me) leave(); }, 0); });
   }, 900);
 })();
+</script>
+<script>
+function akOpenPhoneInstall(){var u="https://benjaminfridayojonimi-cpu.github.io/akphone/app.html?app=phone&install=1";try{var C=window.Capacitor;if(C&&C.Plugins&&C.Plugins.Browser&&C.Plugins.Browser.open){C.Plugins.Browser.open({url:u});return;}}catch(e){}
+var w=null;try{w=window.open(u,"_blank");}catch(e){}if(!w){location.href=u;}}
 </script>
 </body>
 </html>
